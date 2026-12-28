@@ -68,7 +68,7 @@ Links to `/#contact` cannot be redirected on the server. The new home needs a cl
 - **Enquiry emails are untested end to end.** No real email was sent during the build.
   - The EmailJS template must cope with an empty `{{email}}` (it may be the Reply-To) when a visitor leaves only a mobile number, and it must render a multi-line `{{message}}`.
   - Send one real test enquiry from the preview once its env vars are set.
-- **No rate limiting on `/api/enquiry`.** This matches `/api/contact`; reCAPTCHA v3 at score 0.5 is the only spam control.
+- **No rate limiting on `/api/enquiry`** (or `/api/testimonials`). reCAPTCHA v3 at score 0.5 is the only spam control. The old unvalidated `/api/contact` route has been removed.
 - **Footer.**
   - The kit footnote's second span ("Design preview · For review only") now carries the old footer's "Permit No: CC-MH-176-2020". The owner should confirm the wording and placement.
   - The copyright year is computed at render time, so fully static pages show the build year until the next deploy.
@@ -94,6 +94,26 @@ Links to `/#contact` cannot be redirected on the server. The new home needs a cl
   - **"No testimonials yet"** appears on four profiles (Wei Hao, Xxia, Venice, Matthias), while the home reviews name those advisors. This is pre-existing.
   - **Advisor names in reviews:** some captions spell names differently ("Stacy" vs "Stacey"), and some name people who are not on the roster (Irshad, Baohui, Cindy). They are verbatim Facebook content.
 - **The Automotive Guys' "Website" link is dead (404).** Fix it in Sanity: update or remove the link.
+
+## Decisions made in the review fixes (2026-12-29)
+- **Journey-stop history.** The kit sets `history.scrollRestoration='manual'` for the whole site. The port sets it only on journey-stop entries (`/#home`, `/#framework`, `/#goals`, `/#portal`), so Back and Forward land on the stop. Every other entry keeps `'auto'`, so Back to `/` with no hash restores the visitor's scroll, where the kit returns to stop 0.
+- **The `/#goals` hard load** could land on stop 7 or later. This is in the kit too: Chrome scrolls to the `id="goals"` tab rail. `home.js` `holdStopWhileLoading` holds the stop until one frame after the load event, and any wheel, touch, key or pointer input ends the hold.
+- **A link to the page you are on** scrolls to the top instantly and focuses `<main>`, as the kit's `render()` does. It does not re-render the page, so tab choices, filters and typed input survive. While a navigation to another page is still loading, `next/link` keeps the click, so it still cancels that navigation.
+- **Arrival focus.** After a link click to a URL whose hash names an element inside `<main>` (outside `#journey`), that element gets focus, with `tabindex=-1` added when needed. On Back and Forward, the target gets focus only if it is in view once scroll is restored; otherwise `<main>` does.
+- **Home reviews on phones.** Long quotes are clamped to about 8 lines with a Read more toggle. Without JavaScript they stay clamped, though the full text is still in the DOM.
+- **The `/events` empty state** shows "See event stories" instead of "See past events" while there are no past events.
+
+## Small follow-ups from the review fixes
+- **404 nav state** (a11y-7): `app/not-found.tsx` could render a marker, such as `data-not-found`, so `Header` and `RouteEffects` skip `currentNavHref` on 404s.
+- **Typography:** advisor bios still use straight apostrophes. `smartQuotes()` in `components/kit/advisor/AdvisorProfile.tsx` could also be applied to the bios.
+- **Testimonial form:**
+  - A photo that cannot be read shows the generic "Something went wrong". A specific message needs owner-approved copy.
+  - Field errors sit below the submit button, so at 1440 the message can be off screen while its field has focus.
+- **Read-only display stars** (`.adv-starsOff`) are about 2:1 contrast. They are `aria-hidden` inside a labelled `role=img`.
+- **Kicker-styled labels** come out uppercase in accessible names because of `text-transform`; for example, the careers region reads "OUR CULTURE".
+- **SEO** (deferred): `/ispartans` keeps the title "iSPARTANS Rewards App", and `/events/enquiry` has no description of its own.
+- **Back or Forward to a page restored mid-scroll** puts focus on `<main>`, so the next Tab goes to the top of the page. This was already the case before the redesign fixes.
+- **Next's navigate reducer** crashes on a malformed percent-escape in a pushed hash. No link on the site produces one.
 
 ## Already fixed elsewhere
 - The `/articles` sticky filter bar never stuck: an `overflow-x-hidden` wrapper made it a scroll container. The redesign replaces this page.

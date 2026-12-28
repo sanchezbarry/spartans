@@ -3,7 +3,7 @@
  *
  * Body (JSON): { kind: 'coffee' | 'apply' | 'event', ...fields, consent: true, recaptchaToken }
  * (see EnquiryPayload in lib/kit/enquiry.ts). Fields are validated per kind with the kit forms'
- * maxlengths, reCAPTCHA v3 is verified exactly as /api/contact does (action 'contact_form',
+ * maxlengths, reCAPTCHA v3 is verified as the old /api/contact route did (action 'contact_form',
  * score >= 0.5), and the enquiry is emailed through EmailJS with the existing template params
  * { name, email, phone, message }. The message follows the kit's mail-draft subject and body.
  *
@@ -166,7 +166,7 @@ function readEvent(body: Body): EventFields {
   return { kind: 'event', org, who, email, eventType, size, date, more }
 }
 
-// ── reCAPTCHA (same check as app/api/contact/route.ts) ───────────────────────
+// ── reCAPTCHA (same check as the old, now removed, /api/contact route) ────────
 
 async function verifyRecaptcha(token: string) {
   const params = new URLSearchParams({

@@ -57,7 +57,7 @@ lib/kit/engine/*.js       ported kit JS (atlas.js = motion.js, scene.js, story.j
 lib/kit/useKitMount.ts    client hook that runs a mount function and its cleanup
 lib/kit/data.ts           server-only data access (Sanity fetchers returning the shapes below)
 lib/sanity.ts             client, GROQ queries and Sanity types
-app/api/enquiry/route.ts  all kit forms post here (reCAPTCHA v3 + EmailJS, same env vars as /api/contact)
+app/api/enquiry/route.ts  all kit forms post here (reCAPTCHA v3 + EmailJS, same env vars as the old /api/contact, which was removed in the review fixes)
 ```
 
 ### Kit template helpers and their React equivalents
