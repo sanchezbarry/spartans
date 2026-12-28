@@ -59,6 +59,9 @@
 .adv-moreClose,.adv-more[open] .adv-moreOpen{display:none}
 .adv-more[open] .adv-moreClose{display:inline}
 .adv-more[open]>.adv-reviewList{margin-top:1.2rem}
+/* "Show fewer testimonials" at the end of the open list (ShowFewer), styled like the summary. */
+.adv-less{display:inline-flex;align-items:center;gap:.85rem;min-height:48px;font-size:1rem;color:var(--gold);cursor:pointer}
+.adv-less:after{content:'−';content:'−' / '';font-size:1.35rem;line-height:1}
 .adv-empty{border-top:1px solid var(--rule);padding-top:2rem}
 .adv-empty p{margin:0 0 .5rem}
 
