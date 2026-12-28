@@ -64,5 +64,15 @@ Links to `/#contact` cannot be redirected on the server. The new home needs a cl
 - The reCAPTCHA keys must allow the preview domain.
 - The Sanity project id, dataset and API version are hard-coded in several places.
 
+## Found during the build (2026-12-28)
+- **Enquiry emails are untested end to end.** No real email was sent during the build.
+  - The EmailJS template must cope with an empty `{{email}}` (it may be the Reply-To) when a visitor leaves only a mobile number, and it must render a multi-line `{{message}}`.
+  - Send one real test enquiry from the preview once its env vars are set.
+- **No rate limiting on `/api/enquiry`.** This matches `/api/contact`; reCAPTCHA v3 at score 0.5 is the only spam control.
+- **Footer.**
+  - The kit footnote's second span ("Design preview · For review only") now carries the old footer's "Permit No: CC-MH-176-2020". The owner should confirm the wording and placement.
+  - The copyright year is computed at render time, so fully static pages show the build year until the next deploy.
+- **`components.json`** (shadcn CLI config) still points at the deleted `app/globals.css`. It matters only if someone runs the shadcn CLI.
+
 ## Already fixed elsewhere
 - The `/articles` sticky filter bar never stuck: an `overflow-x-hidden` wrapper made it a scroll container. The redesign replaces this page.
