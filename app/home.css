@@ -33,6 +33,12 @@
 .rv-card figcaption{margin-top:1.45rem;padding-top:1rem;border-top:1px solid #ffffff17;font-weight:500;font-size:1rem;letter-spacing:-.005em;color:var(--ink)}
 .rv-card figcaption span{display:block;margin-top:.3rem}
 .rv-role{font-size:.9rem;font-weight:400;color:var(--gold)}
+/* A card is never Chrome's scroll anchor. Otherwise, with the rail near the
+   header, Chrome can anchor on the toggle and scroll the page to hold it
+   still, so an opening quote grows upward and its first lines slide under the
+   fixed header. With the cards excluded the page stays still and the quote
+   opens and closes downward. */
+.rv-card{overflow-anchor:none}
 /* "Read more" / "Show less" (ReviewQuote): phones only, on quotes the clamp cuts. */
 .rv-card .rv-more{display:none}
 
