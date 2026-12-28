@@ -95,8 +95,10 @@ export default async function CareersPage() {
         </div>
       </section>
 
+      {/* The kicker is this section's heading (h2), so it sits in the outline between
+          "Why join us?" and "In their words."; .kicker styles it exactly as the div was. */}
       <section className="panel cr-family" aria-labelledby="cr-family-title">
-        <div className="kicker" id="cr-family-title">Our culture</div>
+        <h2 className="kicker" id="cr-family-title">Our culture</h2>
         <blockquote className="cr-motto"><p>“We are not just colleagues,<br /><em>We are Family.</em>”</p></blockquote>
         <p className="lead">Together, we leave nobody behind. Together, we succeed. Together, we set new milestones.</p>
       </section>
