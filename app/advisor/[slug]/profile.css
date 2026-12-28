@@ -69,7 +69,9 @@
 .adv-rating{border:0;margin:0;padding:0;min-width:0}
 .adv-rating legend{padding:0;margin-bottom:4px;font-size:.95rem}
 .adv-starPick{display:flex;gap:2px}
-.adv-starPick label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.7rem;line-height:1;color:#ffffff45;cursor:pointer;transition:color .2s}
+/* Unselected stars: #ffffff55 is the lowest white alpha that reaches 3:1 on the form's #0a1220
+   (blends to #5c616a, 3.01:1), so they still read as "off" next to the gold ones. */
+.adv-starPick label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.7rem;line-height:1;color:#ffffff55;cursor:pointer;transition:color .2s}
 .adv-starPick label.on{color:var(--gold)}
 .adv-starPick label:has(input:focus-visible){outline:2px solid #98dbff;outline-offset:0;border-radius:4px}
 .adv-photo{display:grid;gap:10px}
