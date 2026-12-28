@@ -44,24 +44,33 @@ function inView(el: HTMLElement): boolean {
   return r.bottom > top && r.top < window.innerHeight;
 }
 
+/** Pages whose content depends on the query (app/events/enquiry reads
+    searchParams.format): there a link without a query is another page. */
+const QUERY_PAGES = new Set(['/events/enquiry']);
+
 /** Kit app.js:262 and :243: a link to the page you are on re-renders it,
     which scrolls to the top instantly (whatever the motion setting) and
     focuses <main>. Next's Link to the current URL does nothing, so this
-    handles the click: an unmodified, same-origin link whose path and query
-    are this page's and whose href has no hash. Links with a hash (the skip
-    link, "#profile", "#life") keep their own behaviour, and "/" is the home
-    engine's (its journey links). No history entry is added; a hash left in
-    the URL is dropped with history.replaceState, which Next's patch keeps in
-    step with its router state. While a link navigation to another page is
-    still loading, next/link keeps the click, so that its navigation here
-    cancels the pending one, as it did before this handler. */
+    handles the click: an unmodified, same-origin link whose path is this
+    page's and whose href has no hash. A link with a query must also match
+    this page's query; a link without one names this page whatever query the
+    address carries (a campaign or social tag such as ?fbclid= or
+    ?utm_source=), except on the pages listed in QUERY_PAGES. Links with a
+    hash (the skip link, "#profile", "#life") keep their own behaviour, and
+    "/" is the home engine's (its journey links). No history entry is added;
+    a hash or query left in the URL is dropped with history.replaceState,
+    which Next's patch keeps in step with its router state. While a link
+    navigation to another page is still loading, next/link keeps the click,
+    so that its navigation here cancels the pending one, as it did before
+    this handler. */
 function onSamePageLink(e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
   if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
   if ((link.getAttribute('href') ?? '').includes('#')) return;
   const url = new URL(link.href, location.href);
-  if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.pathname === '/') return;
+  const sameQuery = url.search === location.search || (url.search === '' && !QUERY_PAGES.has(url.pathname));
+  if (url.origin !== location.origin || url.pathname !== location.pathname || !sameQuery || url.pathname === '/') return;
   // The last link click went to another page and that navigation has not
   // landed yet (its record does not match this URL): leave the click to
   // next/link, whose navigation to this page cancels the pending one. Only
@@ -72,7 +81,7 @@ function onSamePageLink(e: MouseEvent) {
   if (!superseding) {
     e.preventDefault(); // next/link skips its navigation when the click is default-prevented
     takeLinkClick(); // a link to this page starts no arrival (runtime.js watchLinks skips prevented clicks)
-    if (location.hash) history.replaceState(null, '', url.pathname + url.search);
+    if (location.hash || location.search !== url.search) history.replaceState(null, '', url.pathname + url.search);
   }
   // The drawer's links: close it first, as its own click handler would
   // (Drawer.tsx, kit app.js:211), so that the focus it hands back to #more
