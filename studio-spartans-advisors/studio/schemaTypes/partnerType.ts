@@ -1,5 +1,12 @@
 import { defineField, defineType } from 'sanity'
 
+// Filter tabs on the partners page. The site reads these exact values.
+const PARTNER_CATEGORIES = [
+  { title: 'Health', value: 'Health' },
+  { title: 'F&B', value: 'F&B' },
+  { title: 'Services', value: 'Services' },
+]
+
 export const partnerType = defineType({
   name: 'partner',
   title: 'Partner',
@@ -16,6 +23,19 @@ export const partnerType = defineType({
       title: 'Offer Summary',
       description: 'Short line shown on the card, e.g. "Up to 10% Off"',
       type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'category',
+      title: 'Category',
+      description:
+        'The filter tab this partner appears under on the partners page. Services also covers retail partners that are not food or drink.',
+      type: 'string',
+      options: {
+        list: PARTNER_CATEGORIES,
+        layout: 'radio',
+        direction: 'horizontal',
+      },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -94,6 +114,9 @@ export const partnerType = defineType({
     { title: 'Sort Order', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] },
   ],
   preview: {
-    select: { title: 'name', subtitle: 'offer', media: 'logo' },
+    select: { title: 'name', subtitle: 'offer', media: 'logo', category: 'category' },
+    prepare({ title, subtitle, media, category }) {
+      return { title, subtitle: category ? `${category} · ${subtitle ?? ''}` : subtitle, media }
+    },
   },
 })
