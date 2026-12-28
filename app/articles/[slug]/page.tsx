@@ -9,8 +9,7 @@ import ShareLinks from '@/components/kit/journal/ShareLinks';
 import { postDate, responsive } from '@/components/kit/journal/format';
 import { SITE, categoryLabel } from '@/components/kit/journal/shared';
 import { getPost, getPostSlugs, getPosts } from '@/lib/kit/data';
-import '../../kit/prose.css';
-import './article.css';
+// The stylesheets (app/kit/prose.css, ./article.css) are imported by ./layout.tsx.
 
 export const revalidate = 60;
 
