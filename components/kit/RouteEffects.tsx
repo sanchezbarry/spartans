@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { initMotion, stopShow } from '@/lib/kit/engine/runtime';
+import { initMotion, stopShow, takeLinkClick } from '@/lib/kit/engine/runtime';
 import { requestedHash } from '@/lib/kit/engine/dom';
 import { currentNavHref } from './Header';
 
@@ -30,6 +30,34 @@ function arrivalFocus(main: HTMLElement): HTMLElement {
   return target;
 }
 
+/** Kit app.js:262 and :243: a link to the page you are on re-renders it,
+    which scrolls to the top instantly (whatever the motion setting) and
+    focuses <main>. Next's Link to the current URL does nothing, so this
+    handles the click: an unmodified, same-origin link whose path and query
+    are this page's and whose href has no hash. Links with a hash (the skip
+    link, "#profile", "#life") keep their own behaviour, and "/" is the home
+    engine's (its journey links). No history entry is added; a hash left in
+    the URL is dropped with history.replaceState, which Next's patch keeps in
+    step with its router state. */
+function onSamePageLink(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+  if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+  if ((link.getAttribute('href') ?? '').includes('#')) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.pathname === '/') return;
+  e.preventDefault(); // next/link skips its navigation when the click is default-prevented
+  takeLinkClick(); // a link to this page starts no arrival (runtime.js watchLinks skips prevented clicks)
+  if (location.hash) history.replaceState(null, '', url.pathname + url.search);
+  // The drawer's links: close it first, as its own click handler would
+  // (Drawer.tsx, kit app.js:211), so that the focus it hands back to #more
+  // on closing does not replace <main>'s.
+  const drawer = document.getElementById('drawer');
+  if (drawer instanceof HTMLDialogElement && drawer.open) drawer.close();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.getElementById('main')?.focus({ preventScroll: true });
+}
+
 /** The kit's page-level behaviour from app.js that is not tied to one page.
     Renders nothing. */
 export default function RouteEffects() {
@@ -54,9 +82,13 @@ export default function RouteEffects() {
     };
     document.addEventListener('click', skip);
 
+    // Window capture: before next/link's handler and runtime.js watchLinks.
+    window.addEventListener('click', onSamePageLink, true);
+
     return () => {
       window.removeEventListener('scroll', fill);
       document.removeEventListener('click', skip);
+      window.removeEventListener('click', onSamePageLink, true);
     };
   }, []);
 
