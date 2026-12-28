@@ -48,14 +48,11 @@ export default async function AdvisorPage({ params }: { params: Promise<{ slug: 
       <AdvisorView advisors={advisors} index={index} fullProfileHref="#profile" />
       <AdvisorProfile advisor={advisor} />
       <AdvisorTestimonials advisor={advisor} testimonials={testimonials} />
-      <section className="panel contact adv-write" id="leave-testimonial" aria-labelledby="adv-write-title">
+      <section className="panel contact adv-write" id="leave-testimonial" tabIndex={-1} aria-labelledby="adv-write-title">
         <div className="adv-writeCopy">
           <span className="kicker">Share your experience</span>
           <h2 id="adv-write-title">Leave a <em>testimonial.</em></h2>
-          <p>
-            Worked with {advisor.name}? We’d love to hear about your experience. Submissions are
-            reviewed before publishing.
-          </p>
+          <p>Worked with {advisor.name}? We’d love to hear about your experience.</p>
         </div>
         <TestimonialForm advisorSlug={advisor.slug} advisorName={advisor.name} />
       </section>

@@ -4,6 +4,9 @@
    kit's type scale. Class names are prefixed adv-. Animations and transitions stop under
    prefers-reduced-motion and body.paused through main.css. */
 
+/* In-page anchor targets take focus (HashLink); like main:focus in the kit, no outline. */
+#profile:focus,#leave-testimonial:focus{outline:0}
+
 .adv-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ── Full profile (#profile) ─────────────────────────────────────────────── */
@@ -89,4 +92,5 @@
  .adv-reviewsHead{display:block;margin-bottom:2rem}
  .adv-score{justify-items:start;text-align:left;margin-top:1.4rem}
  .adv-channel{grid-template-columns:5.2rem minmax(0,1fr) auto;font-size:1rem}
+ .adv-reviewImg{aspect-ratio:3/2}
 }

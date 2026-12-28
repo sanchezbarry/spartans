@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 
 import type { KitAdvisor } from '@/lib/kit/data'
 import { resizeImage } from '@/lib/kit/data'
+import HashLink from './HashLink'
 import TeamEngine from './TeamEngine'
 
 interface AdvisorViewProps {
@@ -14,7 +15,7 @@ interface AdvisorViewProps {
    * Where the kit's "Full profile" link goes: '#profile' on /advisor/<slug> (the section below),
    * '/advisor/<slug>#profile' on /team.
    */
-  fullProfileHref: string
+  fullProfileHref: `#${string}` | `/${string}`
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -49,7 +50,11 @@ export default function AdvisorView({ advisors, index, fullProfileHref }: Adviso
             {a.focus ? <div className="focus">{a.focus}</div> : null}
             <div className="actions">
               <Link className="primary" href={coffee}>Meet {a.shortName}</Link>
-              <Link className="under" href={fullProfileHref}>Full profile</Link>
+              {fullProfileHref.startsWith('#') ? (
+                <HashLink className="under" href={fullProfileHref as `#${string}`}>Full profile</HashLink>
+              ) : (
+                <Link className="under" href={fullProfileHref}>Full profile</Link>
+              )}
             </div>
           </div>
         </div>

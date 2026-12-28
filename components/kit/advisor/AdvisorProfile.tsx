@@ -20,7 +20,7 @@ export default function AdvisorProfile({ advisor: a }: { advisor: KitAdvisor }) 
   if (a.phone) channels.push({ label: 'Call', href: `tel:${a.phone.replace(/\s/g, '')}`, text: a.phone })
 
   return (
-    <section className="panel adv-profile" id="profile" aria-labelledby="adv-profile-title">
+    <section className="panel adv-profile" id="profile" tabIndex={-1} aria-labelledby="adv-profile-title">
       <span className="kicker">Full profile</span>
       <div className="adv-profileGrid">
         <div className="adv-bio">

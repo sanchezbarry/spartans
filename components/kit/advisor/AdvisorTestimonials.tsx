@@ -1,5 +1,6 @@
 import type { KitAdvisor, KitTestimonial } from '@/lib/kit/data'
 import { resizeImage } from '@/lib/kit/data'
+import HashLink from './HashLink'
 
 /** Testimonials shown before "Show all". The rest stay in the page, inside a <details>. */
 const FIRST = 6
@@ -90,7 +91,7 @@ export default function AdvisorTestimonials({
       {count === 0 ? (
         <div className="adv-empty">
           <p>No testimonials yet. Be the first to share your experience with {advisor.shortName}.</p>
-          <a className="under" href="#leave-testimonial">Leave a testimonial</a>
+          <HashLink className="under" href="#leave-testimonial">Leave a testimonial</HashLink>
         </div>
       ) : (
         <>
