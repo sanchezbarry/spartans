@@ -1,0 +1,48 @@
+/* Events page (/events): new UI in the kit's language. The kit's own sections
+   (.workplace, .formats, #past, .gig, #film) are styled by app/kit/main.css.
+   Class names here start with .ev-. */
+
+/* Upcoming events: rows between thin rules, the day set like the kit's
+   .reelYear year headings. */
+.ev-upcoming{background:radial-gradient(ellipse at 96% 0%,#101e33,transparent 62%),#020409}
+.ev-list{list-style:none;margin:3.2rem 0 0;padding:0}
+.ev-item{display:grid;grid-template-columns:18% minmax(0,1fr) auto;column-gap:3%;align-items:start;padding:2.6rem 0;border-top:1px solid var(--rule)}
+.ev-item:last-child{border-bottom:1px solid var(--rule)}
+.ev-item>*{min-width:0}
+.ev-date{display:flex;flex-direction:column;gap:.3rem}
+.ev-day{font-size:clamp(3rem,5.15vw,6rem);letter-spacing:-.07em;line-height:.88;color:#e9c99d;margin-bottom:.9rem}
+.ev-tags{display:block}
+.ev-free{color:var(--gold)}
+.ev-body h3{margin-top:.8rem}
+.ev-body p{margin:.95rem 0 0}
+.ev-facts{display:flex;flex-wrap:wrap;gap:.8rem 2.6rem;margin:1.4rem 0 0}
+.ev-facts div{display:grid;gap:.2rem}
+.ev-facts dt{font-size:.785rem;font-weight:500;line-height:1.45;letter-spacing:.126em;text-transform:uppercase;color:#cbd6e6}
+.ev-facts dd{margin:0;color:#edf2fa;font-size:1.06rem;overflow-wrap:anywhere}
+.ev-act{align-self:center}
+
+/* Past events, empty state: laid out like a .gig row (main.css:118 and :155),
+   with the kit's typographic .poster in place of a photo. */
+.ev-empty{display:grid;grid-template-columns:44% minmax(0,1fr);gap:4.1vw;align-items:center;margin-top:2.6rem;padding:3rem 0;border-top:1px solid var(--rule)}
+.ev-empty>*{min-width:0}
+.ev-empty p{margin:.95rem 0 .6rem;max-width:46ch}
+
+/* An event with no photo: the kit's typographic .poster (main.css:118) filling
+   .frames. Month top left, year bottom left (clear of the .album "+"); .Families and .Celebrations
+   recolour it through the kit's own rules. */
+.frames .ev-poster{position:absolute;inset:0;aspect-ratio:auto;flex-direction:column;font-size:clamp(2.6rem,5vw,6.4rem);color:#f5f7fc}
+.frames .ev-poster b{align-self:flex-start}
+.album:hover .ev-poster{color:var(--gold)}
+
+/* Story dialog: an editor's caption under the photo. */
+.ev-caption{margin:.9rem 0 0;font-size:.95rem}
+
+@media(max-width:760px){
+ .ev-list{margin-top:1.5rem}
+ .ev-item{grid-template-columns:minmax(0,1fr);row-gap:16px;padding:2rem 0}
+ .ev-date{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem}
+ .ev-day{font-size:3rem;margin:0 .2rem 0 0}
+ .ev-act{align-self:start}
+ .frames .ev-poster{font-size:clamp(2.4rem,13vw,4.4rem)}
+ .ev-empty{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:2rem}
+}
