@@ -1,0 +1,82 @@
+/* The text scrolls naturally alongside one persistent canvas. */
+.spTale{display:grid;grid-template-columns:100%;position:relative;isolation:isolate;background:#020409}
+.spScreen,.spChapters{grid-area:1 / 1;min-width:0}
+.spScreen{position:sticky;top:var(--bar);height:calc(var(--stage) - var(--bar));align-self:start;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:1.2vh 0 max(3.5vh,18px) 40%;background:radial-gradient(ellipse 39% 45% at 72% 45%,#101e32,transparent 98%),#020409}
+.spScreen canvas{width:115%;height:100%;min-height:0;min-width:0;display:block;mask-image:linear-gradient(to right,transparent 6%,#0002 14%,#000 24%,#000)}
+.spIndex{display:flex;gap:clamp(5px,1.5vw,23px);position:relative}
+.spIndex button{height:44px;width:clamp(44px,4.6vw,79px);letter-spacing:.1em;font-size:.8rem;color:#afc0d8;font-variant-numeric:tabular-nums;position:relative}
+.spIndex button:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background-color:var(--rule);transition:background-color .3s,box-shadow .3s}
+.spIndex button:hover,.spIndex [aria-current]{color:var(--gold)}
+.spIndex button:hover:before,.spIndex [aria-current]:before{background-color:var(--gold);box-shadow:0 0 13px #ffc471a1}
+.spChapters{padding:var(--bar) 0 0 var(--side);width:46%;position:relative;pointer-events:none}
+.spChapters article{min-height:calc(var(--stage) - var(--bar));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;padding:clamp(48px,11vh,170px) 0}
+.spChapters article>*{pointer-events:auto}
+.spChapters h1{font-size:clamp(2.8rem,5.18vw,7.8rem)}
+.spChapters h2{font-size:clamp(2.65rem,4.95vw,7rem);margin-bottom:1.2rem}
+.spChapters p:not(.lead),.spChapters ul{font-size:clamp(1rem,1.2vw,1.3rem);margin:0 0 1.06rem;max-width:46ch;line-height:1.6;color:#cbd7e8}
+.spChapters strong{font-weight:500;color:var(--ink)}
+.spChapters ul{list-style:none;padding:0}
+.spChapters li{position:relative;padding-left:1.3em;margin-bottom:.5em;text-wrap:pretty}
+.spChapters li:before{content:"";position:absolute;left:0;top:.72em;width:.29em;height:.29em;background:var(--gold);border-radius:50%;box-shadow:0 0 9px 1px #ffae5770}
+.spChapters .actions{margin-top:.75rem}
+.spNext{display:flex;align-items:center;gap:1rem;min-height:48px;color:var(--gold);letter-spacing:.01em}
+.spNext span{display:grid;place-items:center;height:2.5rem;width:2.5rem;border:1px solid #ffda9e70;border-radius:50%;font-size:1.2rem;transition:transform .35s}
+.spNext:hover span{transform:translateY(4px)}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .spTale{--spTop:min(44svh,390px);display:block;padding-top:var(--bar)}
+ .spScreen{z-index:1;height:var(--spTop);padding:0;background:radial-gradient(ellipse 70% 48% at 50% 43%,#101e32,transparent 98%),#020409;box-shadow:0 10px 14px #020409}
+ .spScreen canvas{mask-image:none;width:100%}
+ .spIndex{gap:2.8vw}
+ .spChapters{width:100%;padding:0 var(--side)}
+ .spChapters article{max-width:34rem;margin:auto;padding:2.5rem 0 3.5rem;min-height:calc(var(--stage) - var(--bar) - var(--spTop));border-bottom:1px solid var(--rule)}
+ .spChapters article:last-child{border-bottom:0}
+ .spChapters h1,.spChapters h2{font-size:clamp(2.25rem,10.7vw,3.5rem)}
+ .spChapters .kicker{margin-bottom:1rem;font-size:.7rem}
+ .spChapters p.lead{margin:1rem 0}
+}
+@media(max-width:680px) and (max-height:560px){
+ .spTale{--spTop:36svh}
+ .spScreen{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) auto;padding-inline:var(--side)}
+ .spIndex{display:grid;gap:0;grid-template-columns:repeat(2,44px)}
+ .spIndex button{height:min(40px,11svh)}
+}
+@media(prefers-reduced-motion:reduce){.spTale *,.spTale *:before{transition:none!important}}
+
+
+/* Each chapter occupies the same space as its predecessor, including the finale. */
+.spScreen{display:block;position:sticky;top:var(--bar);padding:0;background:#020409}
+.storyWindow{position:absolute;inset:0 0 0 35%;isolation:isolate;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#0001 9%,#0004 16%,#000d 25%,black 33%)}
+.storyWindow canvas{display:block;position:absolute;inset:0;width:100%;height:100%;mask-image:none}
+.storyWindow .spCosmos{opacity:0;z-index:0}
+.storyWindow .spPlate{z-index:1}
+.storyWindow.flatSky:before{content:'';position:absolute;inset:0;background:url("/kit/media/solar.jpg") center/cover;opacity:var(--cosmos,0)}
+.storyWindow:after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,#020409 0%,#020409cf 6%,#02040911 27%,transparent 43%,transparent 78%,#0204098c 100%);box-shadow:inset 0 0 125px #03050830}
+.spScreen .spIndex{position:absolute;z-index:4;bottom:clamp(16px,3.3vh,44px);left:69.8%;transform:translateX(-50%);justify-content:center}
+.spScreen .spIndex button{color:#e9ded4;text-shadow:0 2px 7px #000;font-size:.85rem}
+.spScreen .spIndex button:before{background:#e7d8c572}
+.spScreen .spIndex button[aria-current],.spScreen .spIndex button:hover{color:#ffda9e}
+.spScreen .spIndex button[aria-current]:before,.spScreen .spIndex button:hover:before{background:#ffda9e;height:2px}
+.spChapters article{background:transparent;text-shadow:0 2px 7px #02040988}
+.spChapters article :is(p:not(.lead),ul){color:#dae1eb}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .spScreen{height:var(--spTop);padding:0;z-index:2}
+ .storyWindow{inset:0;mask-image:none}
+ .storyWindow:after{background:linear-gradient(0deg,#020409 0%,#020409d7 10%,#02040918 28%,transparent 47%,transparent 87%,#0204096e)}
+ .spScreen .spIndex{bottom:0;left:50%;gap:3.1vw}
+ .spScreen .spIndex button{font-size:.76rem;height:38px}
+ .spChapters article{padding:1.6rem 0 3.1rem}
+}
+@media(max-width:680px) and (max-height:560px){
+ .spScreen .spIndex{display:flex;gap:2vw}
+ .spScreen .spIndex button{height:29px;font-size:.67rem}
+}
+
+
+/* Leave room for both the incoming streak and the crest on midsized displays. */
+@media(min-width:681px) and (max-width:1050px) and (orientation:landscape){
+ .storyWindow{inset:0 0 0 33.5%;mask-image:linear-gradient(90deg,transparent 0%,#0001 13%,#0003 18%,black 32%)}
+ .spChapters{width:44%}
+}
+@media(min-width:851px) and (orientation:portrait){
+ .storyWindow{inset:0 0 0 34%;mask-image:linear-gradient(90deg,transparent 0%,#0001 12%,#0002 18%,black 30%)}
+}

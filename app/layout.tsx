@@ -1,25 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "./providers/ThemeContext";
-import { BackToTop } from "@/components/BackToTop";
-import { cn } from "@/lib/utils";
+// The kit stylesheets in the kit's order, then shared styles for new UI.
+// They are imported here, not through @import in a CSS file: any @import makes
+// the Tailwind PostCSS plugin (postcss.config.mjs) compile that file, inlining
+// and re-minifying the kit CSS and adding its banner. Files with no @import
+// pass through the plugin untouched.
+import "./kit/main.css";
+import "./kit/story.css";
+import "./kit/site.css";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-const playfairDisplayHeading = Playfair_Display({subsets:['latin'],variable:'--font-heading'});
-
-const notoSans = Noto_Sans({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Header from "@/components/kit/Header";
+import Drawer from "@/components/kit/Drawer";
+import Footer from "@/components/kit/Footer";
+import RouteEffects from "@/components/kit/RouteEffects";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://spartans-advisor.vercel.app'),
@@ -54,22 +47,26 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#060a11",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
-    >
-      <body className="relative min-h-full flex flex-col">
-        <ThemeProvider>
-          {children}
-          <BackToTop />
-        </ThemeProvider>
+    <html lang="en-SG">
+      <body style={{ backgroundColor: "#020409", color: "#f5f7fc" }}>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        <Drawer />
+        <main id="main" tabIndex={-1} style={{ backgroundColor: "#020409", color: "#f5f7fc" }}>{children}</main>
+        <Footer />
+        <RouteEffects />
         <Analytics />
         <SpeedInsights />
       </body>

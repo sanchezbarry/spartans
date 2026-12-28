@@ -1,5 +1,3 @@
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { EventsGrid } from '@/components/EventsGrid';
 import { sanityClient, EVENTS_QUERY } from '@/lib/sanity';
@@ -26,7 +24,6 @@ export default async function EventsPage() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
-      <Navigation />
 
       <main className="pt-20">
         {/* ── Hero ── */}
@@ -81,7 +78,6 @@ export default async function EventsPage() {
         </section>
       </main>
 
-      <Footer />
     </div>
   );
 }

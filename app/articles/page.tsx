@@ -1,5 +1,3 @@
-import { Navigation } from '../../components/Navigation';
-import { Footer } from '../../components/Footer';
 import { ArticlesGrid } from '../../components/ArticlesGrid';
 import { sanityClient, POSTS_QUERY } from '../../lib/sanity';
 import type { SanityPost } from '../../lib/sanity';
@@ -22,7 +20,6 @@ export default async function ArticlesPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <Navigation />
 
       {/* Page header */}
       <section className="relative pt-36 pb-16 overflow-hidden">
@@ -47,7 +44,6 @@ export default async function ArticlesPage() {
 
       <ArticlesGrid articles={articles} />
 
-      <Footer />
     </div>
   );
 }

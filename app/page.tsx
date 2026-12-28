@@ -1,7 +1,5 @@
 import { Hero } from '../components/Hero';
-import { Navigation } from '../components/Navigation';
 import { ShieldOverlay } from '../components/ShieldOverlay';
-import { Footer } from '../components/Footer';
 import { PinnedStory } from '../components/PinnedStory';
 import { Framework } from '../components/Framework';
 import ContactUsSection from '../components/ContactUsSection';
@@ -27,7 +25,6 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
       <ShieldOverlay />
-      <Navigation />
       <main>
         <Hero />
         <PinnedStory />
@@ -35,7 +32,6 @@ export default function Home() {
         <Testimonials />
         <ContactUsSection />
       </main>
-      <Footer />
     </div>
   );
 }
