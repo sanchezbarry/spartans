@@ -13,7 +13,9 @@ export default function Footer() {
       <div className="between"><Link className="brand" href="/"><span className="mark" aria-hidden="true"></span> SPARTANS</Link><a href="mailto:info@spartansadvisors.com">info@spartansadvisors.com</a></div>
       <div className="footerlinks"><Link href="/about">Our Story</Link><Link href="/events">Corporate events</Link><Link href="/team">Our team</Link><Link href="/partners">Partners</Link><Link href="/coffee">Book a coffee</Link><a target="_blank" rel="noopener" href="https://portal.spartansadvisors.com/">Client sign-in</a><a href="https://www.instagram.com/spartansadvisors/">Instagram</a><Link href="/pdpa">PDPA policy</Link><Link href="/terms">Terms of use</Link></div>
       <details><summary>AIA disclosure and terms</summary><p id="legal">{DISCLOSURE}</p></details>
-      <div className="footnote between"><span>{`© ${year} SPARTANS Advisors`}</span></div>
+      {/* The kit's second span ("Design preview") carries the permit number
+          from the old footer instead, so the regulatory line is not lost. */}
+      <div className="footnote between"><span>{`© ${year} SPARTANS Advisors`}</span><span>Permit No: CC-MH-176-2020</span></div>
     </footer>
   );
 }
