@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { sanityClient, PARTNERS_QUERY, SanityPartner } from '@/lib/sanity';
+import { getPartners } from '@/lib/kit/data';
+import { toPartnerView } from '@/components/kit/member/toPartnerView';
 import { PartnersContent } from './content';
+import './partners.css';
 
 export const revalidate = 60;
 
@@ -16,6 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default async function PartnersPage() {
-  const partners: SanityPartner[] = await sanityClient.fetch(PARTNERS_QUERY);
-  return <PartnersContent partners={partners} />;
+  const partners = await getPartners();
+  return <PartnersContent partners={partners.map(toPartnerView)} />;
 }

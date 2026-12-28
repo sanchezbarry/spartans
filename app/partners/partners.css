@@ -1,0 +1,33 @@
+/* /partners: the expanded body of each kit details.vendor (new UI in the kit's
+   language). The summary, tabs, .memberAsk and the empty .steps block are the
+   kit's own (main.css). Class prefix: mbr-. */
+
+/* Two columns that line up with the kit summary above them
+   (main.css: .vendor summary{grid-template-columns:1.2fr 1fr auto;gap:22px}):
+   the partner on the left, under its name; the offer on the right, under the
+   gold offer line. The third column stands in for the summary's "+". */
+.vendor .mbr-detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 1rem;gap:22px;padding:0 0 2.6rem}
+.vendor .mbr-about{grid-column:1}
+.vendor .mbr-deal{grid-column:2}
+.vendor .mbr-detail p{margin:0 0 1rem;overflow-wrap:anywhere}
+.vendor .mbr-profile{max-width:52ch}
+
+.mbr-strip{display:flex;gap:1.2rem;overflow-x:auto;margin:1.6rem 0 .6rem;padding:3px 3px 18px;scrollbar-color:#735e49 transparent;scrollbar-width:thin;scroll-snap-type:x proximity}
+.mbr-strip img{flex:none;height:220px;width:auto;max-width:none;object-fit:cover;scroll-snap-align:start;background:#0c1520}
+.mbr-links{margin-top:.2rem}
+
+.mbr-enjoy,.mbr-terms{border-top:1px solid var(--rule);padding-top:20px}
+.mbr-enjoy{margin-bottom:1.6rem}
+.mbr-enjoy .kicker{margin-bottom:1rem}
+.vendor .mbr-enjoy p{color:#edf2fa;font-size:clamp(1rem,1.13vw,1.16rem)}
+.mbr-terms .meta{display:block;margin-bottom:.8rem}
+.vendor .mbr-terms p{font-size:.92rem;line-height:1.55}
+
+@media(min-width:1600px){.mbr-strip img{height:240px}}
+@media(max-width:760px){
+ .vendor .mbr-detail{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:2rem}
+ .vendor .mbr-about,.vendor .mbr-deal{grid-column:1}
+ .mbr-strip{margin:1.2rem 0 .4rem}
+ .mbr-strip img{height:180px}
+ .mbr-deal{margin-top:1.4rem}
+}
