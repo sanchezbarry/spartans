@@ -50,7 +50,7 @@ export default function AdvisorProfile({ advisor: a }: { advisor: KitAdvisor }) 
           ) : null}
           {a.credentials.length > 0 ? (
             <div className="adv-fact">
-              <h3 className="adv-label">Credentials</h3>
+              <h3 className="adv-label">At a glance</h3>
               <ul className="adv-creds">
                 {a.credentials.map((c, i) => <li key={i}>{c}</li>)}
               </ul>
