@@ -2,32 +2,46 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { initMotion, stopShow, takeLinkClick } from '@/lib/kit/engine/runtime';
+import { initMotion, stopShow, takeLinkClick, takeTraversal } from '@/lib/kit/engine/runtime';
 import { requestedHash } from '@/lib/kit/engine/dom';
 import { currentNavHref } from './Header';
 
-/** Where focus goes after a client navigation (kit app.js:258 focuses <main>).
-    When the URL's hash names an element in <main>, that element gets focus,
-    as a hard load of the same URL gives it, so the next Tab continues from
-    the section the visitor asked for ("Full profile" → /advisor/<slug>#profile).
-    The hash is the one the clicked link asked for (dom.js requestedHash,
-    read without forgetting it: the page's engine reads it too), not a stale
-    one the router carried into the URL. Anchors inside the home journey
-    (the #goals tab rail) are journey stops, which the home engine places;
-    focus stays on <main> there, as in the kit. */
-function arrivalFocus(main: HTMLElement): HTMLElement {
+/** The element the arrival's hash names, when focus should go there rather
+    than to <main> (kit app.js:258 focuses <main>): an element inside <main>,
+    as a hard load of the same URL would focus it, so the next Tab continues
+    from the section the visitor asked for ("Full profile" →
+    /advisor/<slug>#profile). The hash is the one the clicked link asked for
+    (dom.js requestedHash, read without forgetting it: the page's engine reads
+    it too), not a stale one the router carried into the URL. Anchors inside
+    the home journey (the #goals tab rail) are journey stops, which the home
+    engine places; focus stays on <main> there, as in the kit. */
+function hashTarget(main: HTMLElement): HTMLElement | null {
   const hash: string = requestedHash({ keep: true });
-  if (hash.length < 2) return main;
+  if (hash.length < 2) return null;
   let id: string;
   try {
     id = decodeURIComponent(hash.slice(1));
   } catch {
-    return main;
+    return null;
   }
   const target = document.getElementById(id);
-  if (!(target instanceof HTMLElement) || target === main || !main.contains(target) || target.closest('#journey')) return main;
-  if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  if (!(target instanceof HTMLElement) || target === main || !main.contains(target) || target.closest('#journey')) return null;
   return target;
+}
+
+/** Focus `target` without scrolling (tabindex=-1 when it is not focusable);
+    <main> when it does not take focus. */
+function focusTarget(target: HTMLElement, main: HTMLElement) {
+  if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  if (document.activeElement !== target) main.focus({ preventScroll: true });
+}
+
+/** Whether any of `el` shows in the viewport, below the fixed header. */
+function inView(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  const top = Math.max(0, document.getElementById('header')?.getBoundingClientRect().bottom ?? 0);
+  return r.bottom > top && r.top < window.innerHeight;
 }
 
 /** Kit app.js:262 and :243: a link to the page you are on re-renders it,
@@ -103,6 +117,7 @@ export default function RouteEffects() {
 
     // app.js:224 and :258, on every pathname change after the first. Keyed on
     // the last pathname so Strict Mode's second effect run is a no-op.
+    const traversal = takeTraversal();
     const previous = lastPath.current;
     lastPath.current = pathname;
     if (previous === null || previous === pathname) return;
@@ -111,9 +126,23 @@ export default function RouteEffects() {
     stopShow();
     const main = document.getElementById('main');
     if (!main) return;
-    const target = arrivalFocus(main);
-    target.focus({ preventScroll: true });
-    if (target !== main && document.activeElement !== target) main.focus({ preventScroll: true });
+    const target = hashTarget(main);
+    if (target && !traversal) {
+      // A link or a push asked for this element, and the router has scrolled
+      // it into view.
+      focusTarget(target, main);
+      return;
+    }
+    main.focus({ preventScroll: true });
+    if (!target) return;
+    // Back or forward: the browser puts back the scroll the visitor left this
+    // entry at once the popstate listeners have run (this effect runs inside
+    // the router's). Focus the hash's element only if it is then on screen,
+    // so that focus and viewport agree and the next Tab does not jump.
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === main && target.isConnected && inView(target)) focusTarget(target, main);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return null;
