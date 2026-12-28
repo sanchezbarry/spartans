@@ -1,0 +1,45 @@
+/* Careers: the sections below the kit's careers band (app/careers/page.tsx).
+   New UI in the kit's language: .panel / .invitation sections, kickers, thin
+   rules, gold accents and the kit's type scale. Classes are prefixed cr-.
+   No animation or transition is added here. */
+
+/* Why join us? (the "Explore careers" target) */
+.cr-life{background:radial-gradient(ellipse at 4% 0%,#101e33,transparent 68%),#020409}
+.cr-life:focus{outline:0}
+.cr-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:end}
+.cr-head h2{margin:0}
+.cr-head p{margin:0 0 1.2rem;max-width:48ch}
+.cr-life .cr-facts{display:flex;flex-wrap:wrap;margin:0;color:#cbd6e6}
+.cr-facts span+span:before{content:"·";margin:0 .9em;color:var(--gold)}
+.cr-reasons{row-gap:clamp(20px,2.6vw,48px)}
+.cr-ord{display:block;margin-bottom:1.1rem;font-size:.84rem;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--gold)}
+.cr-reasons p{margin-bottom:0}
+
+/* Our culture */
+.cr-family{background:linear-gradient(136deg,#08182b,#060b15 66%,#19150f)}
+.cr-motto{margin:0}
+.cr-family .cr-motto p{margin:0;max-width:22ch;color:var(--ink);font-size:clamp(2.65rem,5.55vw,7.2rem);font-weight:420;letter-spacing:-.056em;line-height:1.045;text-wrap:balance}
+.cr-family .lead{margin:2rem 0 0;max-width:52ch}
+
+/* In their words */
+.cr-voices{background:radial-gradient(ellipse at 80% 96%,#122e49,transparent 70%),#03060c}
+.cr-voiceList{margin-top:3.2rem}
+.cr-voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem 7vw;margin:0;padding:2.4rem 0;border-top:1px solid var(--rule)}
+.cr-voice:last-child{border-bottom:1px solid var(--rule)}
+.cr-voice h3{font-size:clamp(1.35rem,1.85vw,2.3rem)}
+.cr-voice blockquote{margin:0}
+.cr-voice blockquote p{margin:0;max-width:64ch}
+.cr-voice blockquote p:before{content:"“";color:var(--gold);font-family:var(--serif)}
+.cr-voice blockquote p:after{content:"”";color:var(--gold);font-family:var(--serif)}
+
+/* Have a chat with us */
+.cr-join h2{margin-bottom:0}
+.cr-join p{margin:1.5rem auto 2.4rem;max-width:52ch;color:#cbd6e6}
+
+@media(max-width:760px){
+ .cr-head,.cr-voice{grid-template-columns:minmax(0,1fr);gap:26px}
+ .cr-voice{gap:.9rem;padding:1.8rem 0}
+ .cr-voiceList{margin-top:1.8rem}
+ .cr-family .lead{margin-top:1.4rem}
+ .cr-join p{margin:1.2rem auto 1.9rem}
+}
