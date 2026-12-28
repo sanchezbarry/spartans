@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { initMotion, stopShow, takeLinkClick, takeTraversal } from '@/lib/kit/engine/runtime';
+import { initMotion, peekLinkClick, stopShow, takeLinkClick, takeTraversal } from '@/lib/kit/engine/runtime';
 import { requestedHash } from '@/lib/kit/engine/dom';
 import { currentNavHref } from './Header';
 
@@ -52,7 +52,9 @@ function inView(el: HTMLElement): boolean {
     link, "#profile", "#life") keep their own behaviour, and "/" is the home
     engine's (its journey links). No history entry is added; a hash left in
     the URL is dropped with history.replaceState, which Next's patch keeps in
-    step with its router state. */
+    step with its router state. While a link navigation to another page is
+    still loading, next/link keeps the click, so that its navigation here
+    cancels the pending one, as it did before this handler. */
 function onSamePageLink(e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
@@ -60,9 +62,18 @@ function onSamePageLink(e: MouseEvent) {
   if ((link.getAttribute('href') ?? '').includes('#')) return;
   const url = new URL(link.href, location.href);
   if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.pathname === '/') return;
-  e.preventDefault(); // next/link skips its navigation when the click is default-prevented
-  takeLinkClick(); // a link to this page starts no arrival (runtime.js watchLinks skips prevented clicks)
-  if (location.hash) history.replaceState(null, '', url.pathname + url.search);
+  // The last link click went to another page and that navigation has not
+  // landed yet (its record does not match this URL): leave the click to
+  // next/link, whose navigation to this page cancels the pending one. Only
+  // the scroll and focus below are added. watchLinks then records this
+  // same-page click, which ends the pending record.
+  const pending = peekLinkClick();
+  const superseding = pending !== null && (pending.pathname !== location.pathname || pending.search !== location.search);
+  if (!superseding) {
+    e.preventDefault(); // next/link skips its navigation when the click is default-prevented
+    takeLinkClick(); // a link to this page starts no arrival (runtime.js watchLinks skips prevented clicks)
+    if (location.hash) history.replaceState(null, '', url.pathname + url.search);
+  }
   // The drawer's links: close it first, as its own click handler would
   // (Drawer.tsx, kit app.js:211), so that the focus it hands back to #more
   // on closing does not replace <main>'s.
