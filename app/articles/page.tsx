@@ -1,6 +1,8 @@
-import { ArticlesGrid } from '../../components/ArticlesGrid';
-import { sanityClient, POSTS_QUERY } from '../../lib/sanity';
-import type { SanityPost } from '../../lib/sanity';
+import Invitation from '@/components/kit/Invitation';
+import PageTitle from '@/components/kit/PageTitle';
+import Catalogue from '@/components/kit/journal/Catalogue';
+import { toRecords } from '@/components/kit/journal/format';
+import { getPosts } from '@/lib/kit/data';
 
 export const revalidate = 60;
 
@@ -15,35 +17,20 @@ export const metadata = {
   },
 };
 
+/** Kit library() (app.js:95): the journal, its topic tabs and search, then book(). */
 export default async function ArticlesPage() {
-  const articles: SanityPost[] = await sanityClient.fetch(POSTS_QUERY);
+  const records = toRecords(await getPosts());
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-
-      {/* Page header */}
-      <section className="relative pt-36 pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(139,29,42,0.07),transparent)]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-6 h-px bg-accent" />
-            <span className="text-xs text-accent tracking-[0.3em] uppercase font-medium">
-              Insights & Research
-            </span>
-          </div>
-          <h1 className="cinzel text-4xl md:text-5xl xl:text-6xl text-foreground mb-4">
-            Articles
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-xl leading-relaxed">
-            Perspectives on wealth, markets, and the disciplines that separate the strategic
-            from the reactive.
-          </p>
+    <>
+      <section className="panel library">
+        <div className="journalTop">
+          <PageTitle s="SPARTANS journal" t={<>Worth <em>knowing.</em></>} />
+          <p>Guides and perspectives from our advisors on the decisions Singapore families face.</p>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
+        <Catalogue records={records} />
       </section>
-
-      <ArticlesGrid articles={articles} />
-
-    </div>
+      <Invitation />
+    </>
   );
 }

@@ -1,0 +1,38 @@
+/* /articles/[slug]: ours, in the kit's language. Typography of the body is in app/kit/prose.css.
+   Layout: the kit's journal header (kicker, h1, lead) at the page gutter, then a reading
+   column (46rem) with the cover and the body, and a sticky share rail beside it. */
+
+.jr-article{padding-top:calc(var(--bar) + 5vh);background-image:radial-gradient(ellipse 70vw 59vh at 13% 0,#10263e88,transparent)}
+.jr-head{max-width:72rem}
+.jr-head .kicker{margin-bottom:1.56rem}
+.jr-head .kicker time{font-variant-numeric:tabular-nums}
+.jr-head h1{font-size:clamp(2.75rem,5vw,6.6rem);max-width:21ch;overflow-wrap:break-word}
+.jr-head .lead{max-width:46ch;margin-bottom:0}
+
+.jr-body{display:grid;grid-template-columns:minmax(0,46rem) minmax(0,1fr);column-gap:clamp(40px,6vw,120px);align-items:start;margin-top:clamp(36px,4vw,64px)}
+.jr-cover{margin:0 0 clamp(32px,3.4vw,56px)}
+.jr-cover img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:4px;background:#0c1624}
+
+/* The rail: the drawer's link rows (main.css:48) for sharing, then the way back. */
+.jr-aside{position:sticky;top:calc(var(--bar) + 2rem);display:grid;justify-items:start;gap:1.6rem;max-width:21rem}
+.jr-share{width:100%}
+.jr-share>.meta{display:block;padding-bottom:.85rem;border-bottom:1px solid var(--rule)}
+.jr-share ul{list-style:none;margin:0;padding:0}
+.jr-share li{border-bottom:1px solid var(--rule)}
+.jr-shareRow{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:52px;font-size:1.08rem;letter-spacing:-.012em;color:#f4f6fb;text-align:left}
+.jr-shareRow span{color:var(--gold);transition:transform .25s ease}
+.jr-shareRow:hover span{transform:translate(3px,-3px)}
+.jr-shareNote{display:block;color:var(--gold);font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.jr-shareNote:not(:empty){padding:0 0 .8rem}
+
+@media(max-width:1060px){
+ .jr-body{grid-template-columns:minmax(0,46rem)}
+ .jr-aside{position:static;max-width:46rem;width:100%;margin-top:clamp(44px,6vw,64px);padding-top:0}
+}
+@media(max-width:760px){
+ .jr-article{padding-top:calc(var(--bar) + 29px)}
+ .jr-head h1{font-size:clamp(2.2rem,8.6vw,3.6rem)}
+ .jr-body{margin-top:28px}
+ .jr-cover{margin-bottom:28px}
+ .jr-shareRow{min-height:50px;font-size:1rem}
+}
