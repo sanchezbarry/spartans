@@ -19,3 +19,8 @@
 
    Shared styles for new UI go below. Styles used by one page only go in
    app/<route>/<name>.css, imported by that page. */
+
+/* reCAPTCHA v3: the floating badge is hidden. Google allows this when the
+   notice text is shown in the user flow, so every form renders
+   <RecaptchaNotice /> (components/kit/RecaptchaNotice.tsx). */
+.grecaptcha-badge{visibility:hidden}
