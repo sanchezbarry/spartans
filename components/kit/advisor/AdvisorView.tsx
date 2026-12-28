@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 
 import type { KitAdvisor } from '@/lib/kit/data'
 import { resizeImage } from '@/lib/kit/data'
+import AdvisorPortrait from './AdvisorPortrait'
 import HashLink from './HashLink'
 import TeamEngine from './TeamEngine'
 
@@ -38,8 +39,8 @@ export default function AdvisorView({ advisors, index, fullProfileHref }: Adviso
         <div className="profile">
           <div className="profileImg">
             <div className="engraving" aria-hidden="true">{a.shortName.toUpperCase()}</div>
-            {/* eslint-disable-next-line @next/next/no-img-element -- kit CSS sizes this image */}
-            <img src={a.photo.url} alt={a.photo.alt} fetchPriority="high" />
+            {/* A client component, so prefetching this route carries no image preload hint. */}
+            <AdvisorPortrait src={a.photo.url} alt={a.photo.alt} />
             <span className="meta">{a.role}</span>
           </div>
           <div className="bio">
