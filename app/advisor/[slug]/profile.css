@@ -1,0 +1,95 @@
+/* /advisor/<slug>: the full profile, testimonials and testimonial form below the kit's
+   people() view. The kit did not design these sections; they use its language (main.css):
+   .panel sections, gold kickers, thin rules, .under links, the .contact form fields and the
+   kit's type scale. Class names are prefixed adv-. Animations and transitions stop under
+   prefers-reduced-motion and body.paused through main.css. */
+
+/* In-page anchor targets take focus (HashLink); like main:focus in the kit, no outline. */
+#profile:focus,#leave-testimonial:focus{outline:0}
+
+.adv-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ── Full profile (#profile) ─────────────────────────────────────────────── */
+.adv-profile{background:radial-gradient(ellipse 60vw 50vh at 92% 8%,#10263e77,transparent),#020409}
+.adv-profileGrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:7vw;align-items:start}
+.adv-profile h2{font-size:clamp(2.6rem,4.6vw,6rem);margin-bottom:2rem}
+.adv-bio p{font-size:1.075rem;max-width:62ch}
+.adv-facts{padding-top:.6rem}
+.adv-quote{margin:0 0 3rem;padding:0}
+.adv-quote p{margin:0;max-width:24ch;font:italic 400 clamp(1.65rem,2.45vw,2.9rem)/1.18 var(--serif);letter-spacing:-.035em;color:#ffda9e}
+.adv-fact+.adv-fact{margin-top:2.6rem}
+.adv-label{margin:0 0 .55rem;font-size:.785rem;font-weight:500;line-height:1.45;letter-spacing:.126em;text-transform:uppercase;color:#cbd6e6}
+.adv-creds{list-style:none;margin:0;padding:0}
+.adv-creds li{padding:14px 0;border-top:1px solid var(--rule);color:#bfd2ec;font-size:1.06rem}
+.adv-creds li:last-child{border-bottom:1px solid var(--rule)}
+.adv-reach{display:grid}
+.adv-channel{display:grid;grid-template-columns:6.4rem minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:62px;padding:12px 0;border-top:1px solid var(--rule);font-size:1.12rem;letter-spacing:-.012em;color:#f4f6fb}
+.adv-channel:last-child{border-bottom:1px solid var(--rule)}
+.adv-channel .meta{transition:color .22s}
+.adv-channelText{overflow-wrap:anywhere}
+.adv-arrow{color:var(--gold);transition:transform .25s}
+.adv-channel:hover,.adv-channel:hover .meta{color:var(--gold)}
+.adv-channel:hover .adv-arrow{transform:translateX(4px)}
+
+/* ── Testimonials (#testimonials) ────────────────────────────────────────── */
+.adv-reviews{background:radial-gradient(ellipse 70vw 59vh at 10% 0,#10263e66,transparent),#020409}
+.adv-reviewsHead{align-items:flex-end;margin-bottom:3rem}
+.adv-reviewsHead h2{font-size:clamp(2.6rem,4.6vw,6rem)}
+.adv-score{display:grid;justify-items:end;gap:.5rem;text-align:right;flex:none}
+.adv-score strong{font-size:clamp(2.6rem,4vw,4.8rem);font-weight:420;letter-spacing:-.05em;line-height:.95;color:#f4f6fb}
+.adv-stars{color:var(--gold);letter-spacing:.14em;font-size:1rem;line-height:1;white-space:nowrap}
+.adv-starsOff{color:#ffffff38}
+.adv-reviewList{list-style:none;margin:0;padding:0;columns:3 290px;column-gap:2.6vw}
+.adv-review{break-inside:avoid;border-top:1px solid var(--rule);padding:28px 0 38px}
+.adv-review figure{margin:0}
+.adv-reviewImg{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:1.4rem;border-radius:4px}
+.adv-review .adv-stars{display:block;margin-bottom:1rem;font-size:.92rem}
+.adv-review h3{font-size:clamp(1.3rem,1.6vw,1.9rem);margin-bottom:.8rem}
+.adv-review blockquote{margin:0}
+.adv-review blockquote p{margin:0;max-width:none;font-size:1.04rem;line-height:1.6;color:#e3e9f3}
+.adv-review figcaption{display:grid;gap:.15rem;margin-top:1.3rem}
+.adv-review figcaption strong{font-weight:500;color:#f4f6fb}
+.adv-more{margin-top:.4rem}
+.adv-more>summary{display:inline-flex;align-items:center;gap:.85rem;min-height:48px;list-style:none;font-size:1rem;color:var(--gold)}
+.adv-more>summary:after{content:'+';font-size:1.35rem;line-height:1}
+.adv-more[open]>summary:after{content:'−'}
+.adv-moreClose,.adv-more[open] .adv-moreOpen{display:none}
+.adv-more[open] .adv-moreClose{display:inline}
+.adv-more[open]>.adv-reviewList{margin-top:1.2rem}
+.adv-empty{border-top:1px solid var(--rule);padding-top:2rem}
+.adv-empty p{margin:0 0 .5rem}
+
+/* ── Testimonial form (#leave-testimonial) ───────────────────────────────── */
+.adv-write{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6vw;align-items:start;background:radial-gradient(ellipse at 4% 0%,#101e33,transparent 68%),#020409}
+.adv-write h2{font-size:clamp(2.6rem,4.6vw,6rem)}
+.adv-writeCopy p{max-width:40ch}
+.adv-opt{color:#bccbe0}
+.adv-form .primary{justify-self:start}
+.adv-form .primary:disabled{opacity:.65;cursor:progress;transform:none;background:#ffda9e}
+.adv-rating{border:0;margin:0;padding:0;min-width:0}
+.adv-rating legend{padding:0;margin-bottom:4px;font-size:.95rem}
+.adv-starPick{display:flex;gap:2px}
+.adv-starPick label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.7rem;line-height:1;color:#ffffff45;cursor:pointer;transition:color .2s}
+.adv-starPick label.on{color:var(--gold)}
+.adv-starPick label:has(input:focus-visible){outline:2px solid #98dbff;outline-offset:0;border-radius:4px}
+.adv-photo{display:grid;gap:10px}
+.adv-preview{display:flex;align-items:center;gap:1.2rem}
+.adv-preview img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:1px solid var(--rule)}
+.adv-formStatus:empty{display:none}
+.adv-formStatus p{margin:0;font-size:.95rem;color:#ffc9b8}
+.adv-thanks{display:grid;gap:.4rem;padding:clamp(18px,3vw,55px);background:#0a1220;border:1px solid var(--rule);border-radius:12px}
+.adv-thanks h3{margin-bottom:.4rem}
+.adv-thanks p{margin:0}
+
+@media(max-width:1060px){
+ .adv-profileGrid{gap:5vw}
+}
+@media(max-width:760px){
+ .adv-profileGrid,.adv-write{grid-template-columns:minmax(0,1fr);gap:40px}
+ .adv-profile h2,.adv-reviewsHead h2,.adv-write h2{font-size:clamp(2.4rem,10.1vw,4.2rem)}
+ .adv-bio p{font-size:1rem}
+ .adv-reviewsHead{display:block;margin-bottom:2rem}
+ .adv-score{justify-items:start;text-align:left;margin-top:1.4rem}
+ .adv-channel{grid-template-columns:5.2rem minmax(0,1fr) auto;font-size:1rem}
+ .adv-reviewImg{aspect-ratio:3/2}
+}
