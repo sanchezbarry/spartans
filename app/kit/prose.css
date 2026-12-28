@@ -1,0 +1,73 @@
+/* SPARTANS Advisors: long-form reading (article bodies, /pdpa, /terms).
+
+   Ours, not the kit's, written in the kit's language: Helvetica Neue body copy in the
+   panel colour (#cbd6e6), headings in the kit's tight sans, serif gold <em>, the story
+   chapters' gold list dots (story.css:20), thin var(--rule) lines and gold accents.
+   Imported by the pages that use it. Class names start with jr- (journal). */
+
+/* ── Prose ─────────────────────────────────────────────────────────────── */
+.jr-prose{color:#cbd6e6;font-size:clamp(1.04rem,1.16vw,1.2rem);line-height:1.72}
+.jr-prose>:first-child{margin-top:0}
+.jr-prose>:last-child{margin-bottom:0}
+.jr-prose :is(p,ul,ol,blockquote,h2,h3,address){max-width:38em}
+.jr-prose p{font-size:inherit;line-height:inherit;color:#cbd6e6;margin:0 0 1.15em;text-wrap:pretty}
+.jr-prose h2{font-size:clamp(1.85rem,2.5vw,2.9rem);line-height:1.12;letter-spacing:-.045em;color:var(--ink);margin:3.1rem 0 1rem}
+.jr-prose h3{font-size:clamp(1.32rem,1.6vw,1.8rem);line-height:1.22;letter-spacing:-.03em;color:var(--ink);margin:2.4rem 0 .8rem}
+.jr-prose h2+h3{margin-top:1.4rem}
+.jr-prose strong{font-weight:500;color:var(--ink)}
+.jr-prose em{letter-spacing:-.01em}
+.jr-prose a{color:var(--ink);text-decoration:underline;text-decoration-color:#ffda9e99;text-decoration-thickness:1px;text-underline-offset:.22em;overflow-wrap:anywhere}
+.jr-prose a:hover{color:var(--gold);text-decoration-color:currentColor}
+
+/* Lists: the story chapters' gold dots; gold numerals for ordered lists. */
+.jr-prose ul,.jr-prose ol{margin:0 0 1.4em;padding:0}
+.jr-prose ul{list-style:none}
+.jr-prose ol{padding-left:1.45em}
+.jr-prose li{margin-bottom:.55em;text-wrap:pretty}
+.jr-prose ul>li{position:relative;padding-left:1.45em}
+.jr-prose ul>li:before{content:"";position:absolute;left:.15em;top:.72em;width:.29em;height:.29em;background:var(--gold);border-radius:50%;box-shadow:0 0 9px 1px #ffae5770}
+.jr-prose ol>li{padding-left:.35em}
+.jr-prose ol>li::marker{color:var(--gold);font-variant-numeric:tabular-nums}
+.jr-prose li>:is(ul,ol){margin:.55em 0 0}
+
+.jr-prose blockquote{margin:2.2rem 0;padding:.15rem 0 .15rem 1.5rem;border-left:1px solid var(--gold);font:italic 400 clamp(1.22rem,1.55vw,1.6rem)/1.48 var(--serif);letter-spacing:-.01em;color:#e9eef7}
+.jr-prose blockquote em{color:inherit}
+
+/* Figures fill the column; captions read like the kit's .meta. */
+.jr-prose figure{margin:2.4rem 0}
+.jr-prose figure img{width:100%;height:auto;border-radius:4px}
+.jr-prose figcaption{margin-top:.85rem;font-size:.82rem;line-height:1.5;letter-spacing:.04em;color:#adbed4}
+.jr-tiles{border-radius:4px;overflow:hidden;background:#0c1624}
+.jr-prose .jr-tiles img{display:block;width:100%;height:auto;border-radius:0}
+
+.jr-prose address{font-style:normal;color:var(--ink)}
+.jr-prose address p{margin:0;color:inherit}
+.jr-prose address .jr-addressMail{margin-top:.6rem}
+
+/* A boxed note between rules (the kit's .sample pattern), as wide as the headings' rules. */
+.jr-prose .jr-callout{max-width:none;border-block:1px solid var(--rule);padding:1.25rem 0;margin:0 0 2.6rem;color:#e3e9f3}
+
+/* ── Legal pages (/pdpa, /terms) ───────────────────────────────────────── */
+.jr-legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44rem);column-gap:clamp(40px,7vw,140px);align-items:start;min-height:90vh;padding-top:calc(var(--bar) + 5vh);background-image:radial-gradient(ellipse 70vw 59vh at 13% 0,#10263e88,transparent)}
+.jr-legalTitle{position:sticky;top:calc(var(--bar) + 5vh)}
+.jr-legalTitle h1{font-size:clamp(3.2rem,5.6vw,7.6rem)}
+.jr-legalTitle .lead{max-width:30ch;text-wrap:balance}
+.jr-legal .jr-prose{padding-top:.4rem}
+.jr-legal .jr-prose h2{font-size:clamp(1.5rem,1.9vw,2.2rem);letter-spacing:-.035em;margin:2.9rem 0 .9rem;padding-top:2.2rem;border-top:1px solid var(--rule)}
+.jr-legal .jr-prose>h2:first-child{margin-top:0}
+.jr-legal .jr-prose .jr-callout+h2{border-top:0;padding-top:0}
+
+@media(max-width:1060px){
+ .jr-legal{grid-template-columns:minmax(0,1fr)}
+ .jr-legalTitle{position:static}
+ .jr-legalTitle .lead{max-width:46ch}
+ .jr-legal .jr-prose{padding-top:clamp(28px,4vw,44px)}
+}
+@media(max-width:760px){
+ .jr-legal{padding-top:calc(var(--bar) + 29px);min-height:0}
+ .jr-legalTitle h1{font-size:clamp(2.56rem,10.1vw,4.48rem)}
+ .jr-prose{font-size:1.02rem;line-height:1.68}
+ .jr-prose h2{font-size:clamp(1.65rem,7vw,2.1rem)}
+ .jr-legal .jr-prose h2{font-size:clamp(1.38rem,5.6vw,1.7rem);margin-top:2.3rem;padding-top:1.8rem}
+ .jr-prose blockquote{padding-left:1.1rem}
+}
