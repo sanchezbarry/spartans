@@ -3,12 +3,13 @@ import { IspartansContent } from './content';
 
 export const metadata: Metadata = {
   title: 'iSPARTANS Rewards App',
+  // Only claims the page makes (content.tsx): no points, vouchers or tracking.
   description:
-    'The iSPARTANS app rewards SPARTANS clients for every financial milestone. Earn Spartan Points, redeem dining and retail vouchers, and track your financial journey — all in one place.',
+    'The SPARTANS members app for iOS and Android: your membership in one app, with curated deals on health, dining, retail and services. Free to join for existing clients.',
   openGraph: {
     title: 'iSPARTANS Rewards App | SPARTANS Advisors',
     description:
-      'Earn points for the financial moves you\'re already making. Redeem for real rewards. Exclusive to SPARTANS clients in Singapore.',
+      'Your SPARTANS membership, in one app, with curated deals on health, dining, retail and services. Free to join for existing clients.',
   },
 };
 

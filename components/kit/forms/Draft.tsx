@@ -1,8 +1,9 @@
 import type { Ref } from 'react';
-import type { EnquiryStatus } from './useEnquiryForm';
+import { ERROR_ID, type EnquiryStatus } from './useEnquiryForm';
 
 /** The kit's <div id="draft" aria-live="polite">, now showing the send status. Empty (and
-    hidden by main.css `#draft:empty`) until the visitor submits. */
+    hidden by main.css `#draft:empty`) until the visitor submits. A field the server named in an
+    error is described by the error line (ERROR_ID). */
 export default function Draft({
   status,
   sending,
@@ -21,7 +22,7 @@ export default function Draft({
           <strong>Thank you.</strong> {status.message}
         </p>
       ) : null}
-      {status.state === 'error' ? <p className="fm-status fm-error">{status.message}</p> : null}
+      {status.state === 'error' ? <p className="fm-status fm-error" id={ERROR_ID}>{status.message}</p> : null}
     </div>
   );
 }

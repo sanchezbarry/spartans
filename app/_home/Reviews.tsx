@@ -1,11 +1,13 @@
 import { testimonials } from '@/lib/testimonials';
+import ReviewQuote from './ReviewQuote';
 import ReviewsControls from './ReviewsControls';
 
 /**
  * Reviews range from a few words to over 600 characters. Short ones are set
  * as larger pull quotes and long ones get a wider column, so every column is
  * a similar height and the rail (as tall as its tallest review) leaves little
- * empty space under the rest.
+ * empty space under the rest. Phones have no room for wider columns, so there
+ * the quotes are clamped instead (home.css, ReviewQuote).
  */
 const SHORT_REVIEW = 160;
 const LONG_REVIEW = 340;
@@ -22,8 +24,9 @@ function cardClass(text: string): string {
  * heading, rating line and attribution, set in the kit's editorial language.
  * The kit has no design for this section.
  *
- * Every review is server-rendered once, as a <figure> of four elements, in a
- * horizontally scrolling rail: no images, no animation, no duplicates. The
+ * Every review is server-rendered once, as a <figure> with its quote and
+ * attribution, in a horizontally scrolling rail: no images, no animation, no
+ * duplicates. On phones a clamped quote gets a "Read more" toggle. The
  * rail scrolls by touch, trackpad, keyboard (it is focusable) or the arrow
  * buttons, which work like the line-up's .teamTools above.
  */
@@ -47,7 +50,7 @@ export default function Reviews() {
       <div id="rvRail" className="rv-rail" role="region" aria-label="Client reviews" tabIndex={0}>
         {testimonials.map((t, i) => (
           <figure key={i} className={cardClass(t.text)}>
-            <blockquote>{t.text}</blockquote>
+            <ReviewQuote text={t.text} />
             <figcaption>
               {t.name}
               {t.role ? <span className="rv-role">{t.role}</span> : null}
