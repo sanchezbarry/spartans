@@ -3,8 +3,10 @@ import type { KitPost } from '@/lib/kit/data';
 import { categoryLabel } from './shared';
 import { listImage, postDate } from './format';
 
-/** Three columns of the panel, one column on phones. */
-const ISSUE_SIZES = '(max-width: 760px) 88vw, 29vw';
+/** Three columns of the panel, one column on phones. A column is (100vw - 2 * --side - 2 * 2vw) / 3
+    (main.css .issuegrid: 2vw gaps; --side is 6.5vw from 338px to 2308px wide), which is 27.67vw;
+    27.6vw keeps the slot at or just under the rendered column, so 1440px picks 400w at DPR 1. */
+const ISSUE_SIZES = '(max-width: 760px) 88vw, 27.6vw';
 
 /**
  * The home page's "Latest reads" (kit app.js:27 and :63, section.panel.latest with .issuegrid),
