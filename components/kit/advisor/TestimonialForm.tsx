@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
+/** A field the form's own validation can reject (its `name`). */
+type Field = 'clientName' | 'quote'
+
+/** Id of the visible error text, which a rejected field names in aria-describedby. */
+const ERROR_ID = 'adv-formError'
 
 interface Props {
   advisorSlug: string
@@ -57,10 +62,16 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
   const [preview, setPreview] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
+  const [invalid, setInvalid] = useState<Field | null>(null)
+  // Bumped by every failure, so the focus effect runs even when the same message repeats.
+  const [failures, setFailures] = useState(0)
   const fileRef = useRef<HTMLInputElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
   const quoteRef = useRef<HTMLTextAreaElement>(null)
+  const submitRef = useRef<HTMLButtonElement>(null)
+  const statusRef = useRef<HTMLDivElement>(null)
   const thanksRef = useRef<HTMLDivElement>(null)
+  const focusNext = useRef<HTMLElement | null>(null)
 
   // Release the preview's object URL when it changes or the form unmounts.
   useEffect(() => () => {
@@ -70,6 +81,17 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
   useEffect(() => {
     if (status === 'success') thanksRef.current?.focus()
   }, [status])
+
+  // After a failure the controls are enabled again (the submit button was disabled while sending,
+  // which dropped focus to <body>). The rejected field gets focus; otherwise focus returns to the
+  // submit button and the message below it is brought into view, as in useEnquiryForm.
+  useEffect(() => {
+    const target = focusNext.current
+    focusNext.current = null
+    if (!target) return
+    target.focus()
+    if (target === submitRef.current) statusRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [failures])
 
   function onPhoto(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] ?? null
@@ -87,9 +109,11 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
   }
 
   function fail(text: string, field?: HTMLInputElement | HTMLTextAreaElement | null) {
+    focusNext.current = field ?? submitRef.current
     setStatus('error')
     setMessage(text)
-    field?.focus()
+    setInvalid(field ? (field.name as Field) : null)
+    setFailures((n) => n + 1)
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -138,6 +162,9 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
 
   const sending = status === 'sending'
   const shown = hovered || rating
+  // The field the error is about, while the error shows; typing clears both (onInput below).
+  const errorFor = (field: Field) =>
+    status === 'error' && invalid === field ? { 'aria-invalid': true, 'aria-describedby': ERROR_ID } : {}
 
   return (
     <form
@@ -156,6 +183,7 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
           placeholder="Jane Doe"
           value={clientName}
           onChange={(e) => setClientName(e.target.value)}
+          {...errorFor('clientName')}
         />
       </label>
       <label>
@@ -187,6 +215,7 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
           placeholder={`Share your experience with ${advisorName}…`}
           value={quote}
           onChange={(e) => setQuote(e.target.value)}
+          {...errorFor('quote')}
         />
       </label>
       <fieldset className="adv-rating">
@@ -229,12 +258,12 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
           </div>
         ) : null}
       </div>
-      <button className="primary" type="submit" disabled={sending}>
+      <button ref={submitRef} className="primary" type="submit" disabled={sending}>
         {sending ? 'Submitting…' : 'Submit testimonial'}
       </button>
       <p className="note">Submissions are reviewed before publishing.</p>
-      <div className="adv-formStatus" aria-live="polite">
-        {status === 'error' ? <p role="alert">{message}</p> : null}
+      <div className="adv-formStatus" aria-live="polite" ref={statusRef}>
+        {status === 'error' ? <p role="alert" id={ERROR_ID}>{message}</p> : null}
       </div>
     </form>
   )

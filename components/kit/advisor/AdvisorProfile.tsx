@@ -8,6 +8,21 @@ function paragraphs(text: string): string[] {
 }
 
 /**
+ * Typographic quotes for the straight ASCII ones typed in Sanity, by context: a mark at the start
+ * or after a space, bracket or dash opens (“ ‘), any other closes (” ’), so an apostrophe between
+ * letters becomes ’. Every quote field holds its own marks and some are followed by an attribution
+ * ('"…a long time ago." — Warren Buffett'), so the marks are converted in place, never stripped
+ * and re-added. Marks that are already curly are left as they are.
+ */
+function smartQuotes(text: string): string {
+  return text.replace(/["']/g, (mark, at: number) => {
+    const opens = at === 0 || /[\s([{—–-]/.test(text[at - 1])
+    if (mark === '"') return opens ? '“' : '”'
+    return opens ? '‘' : '’'
+  })
+}
+
+/**
  * The full profile below the kit view on /advisor/<slug> (#profile): bio, quote, credentials
  * and the advisor's own contact channels. Not in the kit; styled in its language (profile.css).
  * Contact links use the same formats as the previous advisor page.
@@ -30,12 +45,12 @@ export default function AdvisorProfile({ advisor: a }: { advisor: KitAdvisor }) 
         <div className="adv-facts">
           {a.quote ? (
             <blockquote className="adv-quote">
-              <p>{a.quote}</p>
+              <p>{smartQuotes(a.quote)}</p>
             </blockquote>
           ) : null}
           {a.credentials.length > 0 ? (
             <div className="adv-fact">
-              <h3 className="adv-label">Credentials</h3>
+              <h3 className="adv-label">At a glance</h3>
               <ul className="adv-creds">
                 {a.credentials.map((c, i) => <li key={i}>{c}</li>)}
               </ul>

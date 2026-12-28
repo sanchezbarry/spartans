@@ -1,8 +1,12 @@
 import type { KitAdvisor, KitTestimonial } from '@/lib/kit/data'
 import { resizeImage } from '@/lib/kit/data'
 import HashLink from './HashLink'
+import ShowFewer from './ShowFewer'
 
-/** Testimonials shown before "Show all". The rest stay in the page, inside a <details>. */
+/**
+ * Testimonials shown before "Show all". The rest stay in the page, inside a <details>, which
+ * closes from its summary or from "Show fewer testimonials" at the end of the list.
+ */
 const FIRST = 6
 
 /** Gold stars. Read as "Rated n out of 5" unless `decorative` (the number is shown beside them). */
@@ -107,6 +111,7 @@ export default function AdvisorTestimonials({
               <ul className="adv-reviewList">
                 {rest.map((t) => <Review key={t._id} t={t} />)}
               </ul>
+              <ShowFewer />
             </details>
           ) : null}
         </>

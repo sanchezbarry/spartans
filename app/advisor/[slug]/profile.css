@@ -51,11 +51,17 @@
 .adv-review figcaption strong{font-weight:500;color:#f4f6fb}
 .adv-more{margin-top:.4rem}
 .adv-more>summary{display:inline-flex;align-items:center;gap:.85rem;min-height:48px;list-style:none;font-size:1rem;color:var(--gold)}
-.adv-more>summary:after{content:'+';font-size:1.35rem;line-height:1}
-.adv-more[open]>summary:after{content:'−'}
+/* The +/− glyph is decoration: its empty CSS alt text (the "/ ''") keeps it out of the summary's
+   accessible name, which is just the words (the open state is exposed as expanded). The first
+   declaration is the fallback for browsers without alt text. */
+.adv-more>summary:after{content:'+';content:'+' / '';font-size:1.35rem;line-height:1}
+.adv-more[open]>summary:after{content:'−';content:'−' / ''}
 .adv-moreClose,.adv-more[open] .adv-moreOpen{display:none}
 .adv-more[open] .adv-moreClose{display:inline}
 .adv-more[open]>.adv-reviewList{margin-top:1.2rem}
+/* "Show fewer testimonials" at the end of the open list (ShowFewer), styled like the summary. */
+.adv-less{display:inline-flex;align-items:center;gap:.85rem;min-height:48px;font-size:1rem;color:var(--gold);cursor:pointer}
+.adv-less:after{content:'−';content:'−' / '';font-size:1.35rem;line-height:1}
 .adv-empty{border-top:1px solid var(--rule);padding-top:2rem}
 .adv-empty p{margin:0 0 .5rem}
 
@@ -69,7 +75,9 @@
 .adv-rating{border:0;margin:0;padding:0;min-width:0}
 .adv-rating legend{padding:0;margin-bottom:4px;font-size:.95rem}
 .adv-starPick{display:flex;gap:2px}
-.adv-starPick label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.7rem;line-height:1;color:#ffffff45;cursor:pointer;transition:color .2s}
+/* Unselected stars: #ffffff55 is the lowest white alpha that reaches 3:1 on the form's #0a1220
+   (blends to #5c616a, 3.01:1), so they still read as "off" next to the gold ones. */
+.adv-starPick label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.7rem;line-height:1;color:#ffffff55;cursor:pointer;transition:color .2s}
 .adv-starPick label.on{color:var(--gold)}
 .adv-starPick label:has(input:focus-visible){outline:2px solid #98dbff;outline-offset:0;border-radius:4px}
 .adv-photo{display:grid;gap:10px}
