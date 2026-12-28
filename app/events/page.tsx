@@ -179,7 +179,8 @@ export default async function EventsPage() {
           />
           <div className="actions">
             <Link className="primary" href="/events/enquiry">Plan a company event</Link>
-            <button className="under" id="seeEvents">See past events</button>
+            {/* With no past events yet, #past holds the "Event stories to come" empty state. */}
+            <button className="under" id="seeEvents">{past.length ? 'See past events' : 'See event stories'}</button>
           </div>
         </div>
         <div className="sgArt"><canvas id="event-glow" aria-hidden="true"></canvas></div>
@@ -204,9 +205,9 @@ export default async function EventsPage() {
       <section className="panel events" id="past">
         <div className="kicker">Companies &amp; community</div>
         <h2>Past <em>events.</em></h2>
-        <p>Explore company events and gatherings for our clients.</p>
         {past.length ? (
           <>
+            <p>Explore company events and gatherings for our clients.</p>
             <div className="tabs" id="years">
               {years.map((y, i) => (
                 <button aria-pressed={i === 0} data-key={i} data-year={y} key={y}>{y}</button>
