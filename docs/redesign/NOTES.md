@@ -72,7 +72,28 @@ Links to `/#contact` cannot be redirected on the server. The new home needs a cl
 - **Footer.**
   - The kit footnote's second span ("Design preview · For review only") now carries the old footer's "Permit No: CC-MH-176-2020". The owner should confirm the wording and placement.
   - The copyright year is computed at render time, so fully static pages show the build year until the next deploy.
-- **`components.json`** (shadcn CLI config) still points at the deleted `app/globals.css`. It matters only if someone runs the shadcn CLI.
+- **`components.json`** has been deleted with the other dead old-site components.
+
+## Found in the integration review (2026-12-28)
+- **Page CSS preload warnings.** Next preloads each route's CSS when it prefetches that route. Chrome then logs "preloaded but not used" (5–7 stylesheets and up to 13 console warnings per page), and 5–9 KB per page is fetched early. This is harmless, so it was accepted for the preview. The options are to move small route CSS into `app/kit/site.css`, or to inline it.
+- **Next 16.2 cached-hash leak.** Client navigations can reuse an earlier canonical URL, including its hash. The engines work around it with `requestedHash()` (`lib/kit/engine/dom.js`) and the click recorder (`runtime.js`). Re-check after a Next upgrade, and drop the workaround once Next fixes it.
+- **`/articles` prefetches every article as rows scroll into view**: about 230 RSC requests and 360 KB, nearly half of a phone visit's transfer. This is Next's default. Setting `prefetch={false}` on catalogue rows would save data at the cost of slower article opens.
+- **404s under `/articles/` and `/advisor/`** mark "Articles" and "Our team" as the current nav item (`currentNavHref` in `components/kit/Header.tsx`). This is harmless.
+- **The robots meta on 404 shells** conflicts: the root metadata and the not-found page both emit one. Look at this with the SEO work.
+- **SEO on the new routes.** `/coffee`, `/coffee/<slug>`, `/careers/apply`, `/community` and `/events/enquiry` reuse the root description and have no canonical. This is part of the deferred SEO work.
+- **Copy for the owner to confirm:**
+  - **ARCHE vs ADAPT:** `/careers` now shows both programme names ("ARCHE learning programme" in the band, "ADAPT Programme" in a testimonial).
+  - **Home reviews:** "1,000+ families served" and the "Verified client review" caption are carried over from the old site.
+  - **The MDRT/COT awards block** from the old home page was not carried over.
+  - **iSPARTANS:**
+    - "health" in the lead: the directory lists no Health partners.
+    - "Show your membership before you pay": only one partner uses that redemption method.
+    - "Exclusive access / Active member".
+    - "Free to join for existing clients".
+  - **Former advisors' endorsements:** two are approved as client testimonials on Dovanson's profile, so they count in "53 verified testimonials", while `/careers` calls the same people former advisors. The options are to unapprove them, or to add a `relationship` field and leave colleagues out of the client list and count.
+  - **"No testimonials yet"** appears on four profiles (Wei Hao, Xxia, Venice, Matthias), while the home reviews name those advisors. This is pre-existing.
+  - **Advisor names in reviews:** some captions spell names differently ("Stacy" vs "Stacey"), and some name people who are not on the roster (Irshad, Baohui, Cindy). They are verbatim Facebook content.
+- **The Automotive Guys' "Website" link is dead (404).** Fix it in Sanity: update or remove the link.
 
 ## Already fixed elsewhere
 - The `/articles` sticky filter bar never stuck: an `overflow-x-hidden` wrapper made it a scroll container. The redesign replaces this page.
