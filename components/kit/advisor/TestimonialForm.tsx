@@ -130,8 +130,7 @@ export default function TestimonialForm({ advisorSlug, advisorName }: Props) {
   if (status === 'success') {
     return (
       <div className="adv-thanks" role="status" tabIndex={-1} ref={thanksRef}>
-        <span className="kicker">Thank you</span>
-        <h3>Your testimonial is in.</h3>
+        <h3>Thank you!</h3>
         <p>Your testimonial for {advisorName} has been submitted and is pending review.</p>
       </div>
     )
