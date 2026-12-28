@@ -16,10 +16,12 @@ export const NAV_LINKS = [
 ] as const;
 
 /** The nav href that counts as current for a pathname (kit app.js:225, where
-    #event-enquiry marks "Events for HR"). Profiles mark "Our team". */
+    #event-enquiry marks "Events for HR"). Profiles mark "Our team";
+    article pages mark "Articles". */
 export function currentNavHref(pathname: string): string {
   if (pathname === '/events/enquiry' || pathname.startsWith('/events/enquiry/')) return '/events';
   if (pathname.startsWith('/advisor/')) return '/team';
+  if (pathname.startsWith('/articles/')) return '/articles';
   return pathname;
 }
 
