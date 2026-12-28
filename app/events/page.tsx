@@ -18,14 +18,15 @@ import './events.css';
 
 export const revalidate = 60;
 
+/** Only claims the page makes (its hero and formats): an HR corporate-events page. */
 export const metadata = {
-  title: 'Free Financial Planning Events in Singapore',
+  title: 'Corporate Events for HR Teams in Singapore',
   description:
-    'Join SPARTANS Advisors for free workshops, coffee sessions, and webinars on insurance, retirement planning, and wealth management in Singapore. No jargon, no pressure.',
+    'Events for your people. SPARTANS Advisors works with HR teams in Singapore to plan company family days, staff wellness days and financial wellness talks.',
   openGraph: {
-    title: 'Free Financial Planning Events in Singapore | SPARTANS Advisors',
+    title: 'Corporate Events for HR Teams in Singapore | SPARTANS Advisors',
     description:
-      'Free workshops and coffee sessions on insurance, CPF, and retirement planning in Singapore. Hosted by AIA-affiliated financial advisors.',
+      'We work with HR teams in Singapore to plan family days, staff wellness events and financial talks.',
   },
 };
 
