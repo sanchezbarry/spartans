@@ -1,10 +1,14 @@
-import { Hero } from '../components/Hero';
-import { ShieldOverlay } from '../components/ShieldOverlay';
-import { PinnedStory } from '../components/PinnedStory';
-import { Framework } from '../components/Framework';
-import ContactUsSection from '../components/ContactUsSection';
-import { Testimonials } from '../components/Testimonials';
-import { ScrollProgress } from '../components/ScrollProgress';
+import Invitation from '@/components/kit/Invitation';
+import { getAdvisors, getPosts } from '@/lib/kit/data';
+import CorporateInvite from './_home/CorporateInvite';
+import Formation from './_home/Formation';
+import HomeEngine from './_home/HomeEngine';
+import Journey from './_home/Journey';
+import LatestReads from './_home/LatestReads';
+import Reviews from './_home/Reviews';
+import './home.css';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: {
@@ -20,18 +24,23 @@ export const metadata = {
   },
 };
 
-export default function Home() {
+/**
+ * The kit's home() (app.js:39-61). Its top-level elements are direct children
+ * of the layout's <main>: the journey must start at the top of the document,
+ * and the kit CSS styles main>section. The client reviews (owner decision 2)
+ * sit between the advisor line-up and Latest reads.
+ */
+export default async function Home() {
+  const [advisors, posts] = await Promise.all([getAdvisors(), getPosts()]);
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <ScrollProgress />
-      <ShieldOverlay />
-      <main>
-        <Hero />
-        <PinnedStory />
-        <Framework />
-        <Testimonials />
-        <ContactUsSection />
-      </main>
-    </div>
+    <>
+      <Journey />
+      <Formation advisors={advisors} />
+      <Reviews />
+      <LatestReads posts={posts} />
+      <CorporateInvite />
+      <Invitation />
+      <HomeEngine />
+    </>
   );
 }

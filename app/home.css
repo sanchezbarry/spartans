@@ -1,0 +1,52 @@
+/* Home page: styles for UI the kit never designed, in the kit's language.
+   The kit's own home markup is styled by app/kit/main.css; nothing here
+   overrides it. Classes are prefixed (.rv- for the client reviews, .home- for
+   the rest) so they never collide with kit selectors. */
+
+/* Latest reads: a post without an image keeps the issue's proportions
+   (kit .issue img). .symbol is the kit's placeholder pattern. */
+.latest .home-noImage{display:block;margin-bottom:1.5rem}
+
+/* ── Client reviews (owner decision 2) ─────────────────────────────────────
+   Sits between the advisor line-up (.human, which ends in a blue glow at the
+   bottom right) and Latest reads. Kicker, h2 with the serif accent, thin
+   rules and gold, like the panels around it. */
+.rv{background:radial-gradient(ellipse at 12% 0%,#0f233a80,transparent 58%),#03060c}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw}
+.rv-head h2{max-width:14ch}
+.rv-stats{display:flex;gap:clamp(28px,3.6vw,68px);flex:none;padding-bottom:.6rem}
+.rv .rv-stats p{display:grid;gap:.55rem;margin:0;max-width:none}
+.rv-stats em{font-size:clamp(2.3rem,3.4vw,4.3rem);line-height:.9;letter-spacing:-.045em}
+
+.rv-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:clamp(2.4rem,4vw,3.6rem) 0 1.75rem}
+.rv-buttons{display:flex;gap:10px}
+.rv-buttons button{border:1px solid #adc4de75;width:46px;height:46px;border-radius:50%;color:#f4f7ff;font-size:1.38rem;line-height:1}
+.rv-buttons button[aria-disabled=true]{opacity:.4;cursor:default;color:#f4f7ff}
+.rv-buttons button[aria-disabled=false]:hover{border-color:var(--gold);color:var(--gold)}
+
+.rv-rail{position:relative;display:flex;align-items:flex-start;gap:clamp(24px,2.8vw,52px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-right:calc(var(--side)*-1);padding:0 var(--side) 30px 0;scroll-padding-inline:0 var(--side);scrollbar-width:thin;scrollbar-color:#735e49 transparent}
+.rv-card{--w:clamp(270px,25.5vw,430px);flex:0 0 var(--w);margin:0;scroll-snap-align:start;border-top:1px solid var(--rule);padding-top:24px}
+.rv-long{flex-basis:calc(var(--w)*1.7)}
+.rv-card blockquote{margin:0;font:400 clamp(1.02rem,1.1vw,1.2rem)/1.52 var(--serif);letter-spacing:-.008em;color:#dbe3ee;text-wrap:pretty}
+.rv-short blockquote{font-size:clamp(1.32rem,1.7vw,1.9rem);line-height:1.3;letter-spacing:-.022em;color:#edf2fa}
+.rv-card blockquote:before{content:"\201C";content:"\201C" / "";display:block;height:.44em;margin:0 0 .45rem -.04em;font:400 4rem/1 var(--serif);color:var(--gold)}
+.rv-card figcaption{margin-top:1.45rem;padding-top:1rem;border-top:1px solid #ffffff17;font-weight:500;font-size:1rem;letter-spacing:-.005em;color:var(--ink)}
+.rv-card figcaption span{display:block;margin-top:.3rem}
+.rv-role{font-size:.9rem;font-weight:400;color:var(--gold)}
+
+@media(max-width:760px){
+ .rv-head{display:block}
+ .rv-stats{margin-top:1.6rem;padding:0}
+ .rv-tools{margin:1.9rem 0 1.1rem}
+ .rv-buttons button{width:39px;height:39px}
+ .rv-rail{margin-left:calc(var(--side)*-1);padding-left:var(--side);scroll-padding-inline:var(--side)}
+ .rv-card{--w:min(78vw,380px);padding-top:18px}
+ .rv-long{flex-basis:min(88vw,460px)}
+ .rv-long blockquote{font-size:.96rem;line-height:1.47}
+ .rv-card blockquote:before{font-size:3.3rem}
+ .rv-card figcaption{margin-top:1.1rem;padding-top:.8rem}
+}
+@media(max-width:382px){
+ .rv-buttons{gap:6px}
+ .rv-buttons button{width:35px;height:35px}
+}
