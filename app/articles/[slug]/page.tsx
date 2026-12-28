@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Invitation from '@/components/kit/Invitation';
 import PageTitle from '@/components/kit/PageTitle';
 import ArticleBody from '@/components/kit/journal/ArticleBody';
+import CoverImage from '@/components/kit/journal/CoverImage';
 import LatestReads from '@/components/kit/journal/LatestReads';
 import ShareLinks from '@/components/kit/journal/ShareLinks';
 import { postDate, responsive } from '@/components/kit/journal/format';
@@ -74,8 +75,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="jr-main">
             {cover ? (
               <figure className="jr-cover">
-                {/* eslint-disable-next-line @next/next/no-img-element -- Sanity CDN image, sized by article.css */}
-                <img src={cover.src} srcSet={cover.srcSet} sizes={COVER_SIZES} alt={post.coverImage?.alt ?? ''} fetchPriority="high" />
+                <CoverImage src={cover.src} srcSet={cover.srcSet} sizes={COVER_SIZES} alt={post.coverImage?.alt ?? ''} />
               </figure>
             ) : null}
             {post.body?.length ? <ArticleBody value={post.body} /> : null}
