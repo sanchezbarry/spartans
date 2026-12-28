@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { PartnerModal } from '@/components/PartnerModal';
 import { ArrowRight, Tag } from 'lucide-react';
@@ -21,7 +19,6 @@ export function PartnersContent({ partners }: Props) {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
-      <Navigation />
 
       <PartnerModal partner={active} onClose={() => setActive(null)} />
 
@@ -152,7 +149,6 @@ export function PartnersContent({ partners }: Props) {
         </section>
       </main>
 
-      <Footer />
     </div>
   );
 }

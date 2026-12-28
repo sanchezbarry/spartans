@@ -1,8 +1,6 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Navigation } from '@/components/Navigation'
-import { Footer } from '@/components/Footer'
 import { ScrollProgress } from '@/components/ScrollProgress'
 import { TestimonialForm } from '@/components/TestimonialForm'
 import { advisors, getAdvisorBySlug } from '@/lib/advisors'
@@ -44,7 +42,6 @@ export default async function AdvisorPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
-      <Navigation />
 
       <main className="pt-20">
         {/* ── Hero ── */}
@@ -254,7 +251,6 @@ export default async function AdvisorPage({ params }: { params: Promise<{ slug: 
         </section>
       </main>
 
-      <Footer />
     </div>
   )
 }

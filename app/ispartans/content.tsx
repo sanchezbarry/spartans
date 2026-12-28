@@ -2,8 +2,6 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import {
   ArrowRight,
@@ -77,7 +75,6 @@ export function IspartansContent() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
-      <Navigation />
 
       <main className="pt-20">
         {/* ── Hero ── */}
@@ -336,7 +333,6 @@ export function IspartansContent() {
         </section>
       </main>
 
-      <Footer />
     </div>
   );
 }

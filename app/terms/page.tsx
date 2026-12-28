@@ -1,5 +1,3 @@
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
 
 export const metadata = {
@@ -11,7 +9,6 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <ScrollProgress />
-      <Navigation />
 
       <main className="pt-20">
         {/* Header */}
@@ -127,7 +124,6 @@ export default function TermsPage() {
         </section>
       </main>
 
-      <Footer />
     </div>
   );
 }

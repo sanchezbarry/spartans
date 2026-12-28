@@ -1,0 +1,21 @@
+/* SPARTANS Advisors: shared styles for new UI.
+
+   Loads after the kit stylesheets (main.css, then story.css), so equal
+   specificity wins here. Never edit main.css or story.css to style new UI.
+   Log any change to those two files in app/kit/EDITS.md.
+
+   Write plain CSS in the kit's language:
+   - Tokens from main.css :root: --bg, --ink, --muted, --rule, --gold, --side,
+     --bar, --stage and --serif. The kit also uses #ffda9e (gold), #cbd6e6
+     (body copy on panels) and #020409 (page base) directly.
+   - Patterns from main.css: .panel and .band sections, .kicker, .lead, .meta,
+     .between, .actions, .primary and .under links, .tabs with
+     button[aria-pressed], and the form fields inside .contact form.
+   - Fonts are the kit's system stacks: "Helvetica Neue", Arial, sans-serif
+     for text and var(--serif) for <em>. No web fonts.
+   - Dark only. Every reading surface sets an opaque background (main.css:177).
+   - Honour reduced motion: main.css already stops animations and transitions
+     under prefers-reduced-motion and body.paused.
+
+   Shared styles for new UI go below. Styles used by one page only go in
+   app/<route>/<name>.css, imported by that page. */

@@ -4,8 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { PortableText } from '@portabletext/react';
-import { Navigation } from '../../../components/Navigation';
-import { Footer } from '../../../components/Footer';
 import { ShareButtons } from '../../../components/ShareButtons';
 import {
   sanityClient,
@@ -134,7 +132,6 @@ export default async function ArticlePage({
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <Navigation />
 
       {/* Hero image */}
       {post.coverImage?.url && (
@@ -197,7 +194,6 @@ export default async function ArticlePage({
         <ShareButtons title={post.title} />
       </article>
 
-      <Footer />
     </div>
   );
 }
