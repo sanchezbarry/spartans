@@ -33,8 +33,35 @@
 .rv-card figcaption{margin-top:1.45rem;padding-top:1rem;border-top:1px solid #ffffff17;font-weight:500;font-size:1rem;letter-spacing:-.005em;color:var(--ink)}
 .rv-card figcaption span{display:block;margin-top:.3rem}
 .rv-role{font-size:.9rem;font-weight:400;color:var(--gold)}
-/* "Read more" / "Show less" (ReviewQuote): phones only, on quotes the clamp cuts. */
+/* A card is never Chrome's scroll anchor. Otherwise, with the rail near the
+   header, Chrome can anchor on the toggle and scroll the page to hold it
+   still, so an opening quote grows upward and its first lines slide under the
+   fixed header. With the cards excluded the page stays still and the quote
+   opens and closes downward. */
+.rv-card{overflow-anchor:none}
+
+/* Line clamp. The rail is as tall as its tallest card, so long quotes are
+   clamped to keep it near a typical card's height instead of the longest
+   review's. ReviewQuote adds a "Read more" / "Show less" toggle to each quote
+   the clamp actually cuts; the full text stays in the DOM. --lines counts the
+   quote mark's line too, so 6 is the mark and five lines of text. A cut card
+   gains the toggle's height, so a clamp only lowers the rail where it cuts
+   well below the tallest card, and the counts are tuned per width: 8 on
+   phones and 6 up to 1699px. Above 760px short reviews (the pull quotes) are
+   not clamped: in their larger type they are the floor for the rail's
+   height, and 6 lines brings the longer reviews close to it. From 1700px,
+   where the pull quotes are as tall as the longest reviews, nothing is
+   clamped. A quote the clamp would cut by a single line gets that line
+   instead of a toggle (.rv-plus, ReviewQuote), which is still shorter than a
+   cut card. */
+.rv-card blockquote{--clamp:var(--lines)}
+.rv-card blockquote.rv-plus{--clamp:var(--lines-plus)}
 .rv-card .rv-more{display:none}
+@media(max-width:1699px){
+ .rv-card{--lines:6;--lines-plus:7}
+ .rv-card:not(.rv-short) blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--clamp);line-clamp:var(--clamp);overflow:hidden}
+ .rv-card:not(.rv-short) .rv-more{display:flex;width:max-content;min-height:38px;margin-top:.35rem}
+}
 
 @media(max-width:760px){
  .rv-head{display:block}
@@ -42,19 +69,19 @@
  .rv-tools{margin:1.9rem 0 1.1rem}
  .rv-buttons button{width:39px;height:39px}
  .rv-rail{margin-left:calc(var(--side)*-1);padding-left:var(--side);scroll-padding-inline:var(--side)}
- .rv-card{--w:min(78vw,380px);padding-top:18px}
+ .rv-card{--w:min(78vw,380px);padding-top:18px;--lines:8;--lines-plus:9}
  .rv-long{flex-basis:min(88vw,460px)}
  .rv-long blockquote{font-size:.96rem;line-height:1.47}
  .rv-card blockquote:before{font-size:3.3rem}
  .rv-card figcaption{margin-top:1.1rem;padding-top:.8rem}
- /* A clamp keeps the rail near a typical card's height instead of its longest
-    review's. -webkit-line-clamp also counts the quote mark's line, so 8 is the
-    mark and seven lines of text. The text stays in the DOM. */
- .rv-card blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;line-clamp:8;overflow:hidden}
- .rv-card blockquote.rv-open{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}
- .rv-card .rv-more{display:flex;width:max-content;min-height:38px;margin-top:.35rem}
+ /* Phones clamp the pull quotes too. */
+ .rv-short blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--clamp);line-clamp:var(--clamp);overflow:hidden}
+ .rv-short .rv-more{display:flex;width:max-content;min-height:38px;margin-top:.35rem}
 }
 @media(max-width:382px){
  .rv-buttons{gap:6px}
  .rv-buttons button{width:35px;height:35px}
 }
+/* An open quote ("Read more") is never clamped. Last, so it beats the clamp
+   rules above, which have the same specificity. */
+.rv-card blockquote.rv-open{display:block;-webkit-line-clamp:none;line-clamp:none;overflow:visible}
