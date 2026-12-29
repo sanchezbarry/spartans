@@ -159,8 +159,14 @@ export default function RouteEffects() {
     // entry at once the popstate listeners have run (this effect runs inside
     // the router's). Focus the hash's element only if it is then on screen,
     // so that focus and viewport agree and the next Tab does not jump.
+    // Chrome's own fragment step can also blur <main> on a same-document
+    // traversal when the element is not focusable, leaving focus on <body>:
+    // then focus the element if it is on screen, otherwise <main> again.
     const frame = requestAnimationFrame(() => {
-      if (document.activeElement === main && target.isConnected && inView(target)) focusTarget(target, main);
+      const active = document.activeElement;
+      if (active !== main && active !== document.body && active !== null) return; // the visitor moved focus
+      if (target.isConnected && inView(target)) focusTarget(target, main);
+      else if (active !== main) main.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
